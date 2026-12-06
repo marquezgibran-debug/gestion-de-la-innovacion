@@ -201,7 +201,7 @@
                   <span class="px-2 py-0.5 text-[11px] font-mono font-bold bg-pastelPink text-y2kInk border border-uabcGreen rounded">Ensenada, B.C.</span>
                 </div>
                 <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-uabcGreen tracking-tight leading-tight">
-                  Repositorio Técnico Web: Gestión del Conocimiento e Innovación en la Industria del Software
+                  Repositorio Técnico Web: Gestión de la Innovación
                 </h1>
                 <p class="text-xs sm:text-sm text-gray-700 mt-1 font-medium">
                   Compendio académico integral de las Unidades 1 a 4 y estudio comparativo en los niveles Regional (<span class="text-uabcGreen font-semibold">Softtek Ensenada</span>), Nacional (<span class="text-uabcGreen font-semibold">CONTPAQi</span>) e Internacional (<span class="text-uabcGreen font-semibold">GitLab</span>).
@@ -215,11 +215,23 @@
                 <span class="block font-mono text-[10px] uppercase tracking-wider text-gray-500">Archivo Digital</span>
                 <span class="font-pixel text-xl text-uabcGreen tracking-widest">Metas [1.1 → 4.3]</span>
               </div>
-              <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer"
-                 class="y2k-btn inline-flex items-center gap-1.5 bg-uabcGoldLight hover:bg-uabcGold text-y2kInk font-mono text-xs font-bold px-3 py-1.5 rounded-lg">
-                <span>📂</span>
-                <span>Carpeta Drive (PDFs)</span>
-              </a>
+              <div class="flex flex-col gap-1.5 w-full sm:w-auto">
+                <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer"
+                   class="y2k-btn inline-flex items-center justify-between gap-2 bg-uabcGreenLight hover:bg-uabcGreen hover:text-white text-y2kInk font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                  <span>📂 Drive Gibran (PDFs)</span>
+                  <span>↗</span>
+                </a>
+                <a href="https://drive.google.com/drive/folders/1GC2C6MoL8834gJ90ghyIA-bAW079RwD3?usp=drive_link" target="_blank" rel="noopener noreferrer"
+                   class="y2k-btn inline-flex items-center justify-between gap-2 bg-pastelPink hover:bg-pastelPinkMid text-y2kInk font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                  <span>📂 Drive Eduardo (PDFs)</span>
+                  <span>↗</span>
+                </a>
+                <a href="https://drive.google.com/drive/folders/1_OiUeXZgs3GTlmvq-qL16mFxADEmUjRc?usp=sharing" target="_blank" rel="noopener noreferrer"
+                   class="y2k-btn inline-flex items-center justify-between gap-2 bg-uabcGoldLight hover:bg-uabcGold text-y2kInk font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                  <span>📂 Drive Juan José (PDFs)</span>
+                  <span>↗</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -354,10 +366,10 @@
               </div>
             </div>
 
-            <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer"
+            <button onclick="navigateTo('guia')"
                class="y2k-btn w-full text-center bg-uabcGreen text-white font-mono text-xs font-bold py-2.5 px-3 rounded-lg hover:bg-emerald-800">
               ⬇ Descargar Reportes Técnicos (PDF)
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -629,7 +641,7 @@
                   <a href="https://view.genially.com/6ab0d3b3174cc995e9edf165" target="_blank" rel="noopener noreferrer"
                      class="y2k-btn bg-white hover:bg-pastelPink px-3 py-2 rounded-lg font-mono text-xs font-bold text-uabcGreen flex items-center gap-1.5">
                     <span>🎨</span>
-                    <span>Genially</span>
+                    <span>Linea de Tiempo Gibran</span>
                   </a>
                   <a href="https://drive.google.com/file/d/1-RxxwVZnTslgA1zOPYNqWoIJDXiavXg9/view?usp=drive_link" target="_blank" rel="noopener noreferrer"
                      class="y2k-btn bg-uabcGoldLight hover:bg-uabcGold px-3 py-2 rounded-lg font-mono text-xs font-bold text-y2kInk flex items-center gap-1.5">
@@ -861,11 +873,12 @@
                   </div>
                   <div id="sonbxc-video-wrapper" class="aspect-video w-full bg-black">
                     <iframe
-                      class="w-full h-full"
-                      src="https://www.youtube.com/embed/z3A2E_JaaxQ"
+                      id="sonbxc-youtube-player"
+                      class="w-full h-full border-0"
+                      src="https://www.youtube-nocookie.com/embed/z3A2E_JaaxQ?rel=0&modestbranding=1&playsinline=1"
                       title="Video demostración de solución digital SonBXC - Meta 3.2"
-                      loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowfullscreen>
                     </iframe>
                   </div>
@@ -1753,7 +1766,7 @@
           <!-- Repositorio Gibran Marquez Torres -->
           <div class="space-y-2.5">
             <h4 class="font-mono text-xs font-bold text-uabcGreen uppercase border-b-2 border-uabcGreen pb-1">
-              1. Entregables de Gibran Marquez Torres (Metas Individuales y Colaborativas)
+1. Entregables de Gibran Marquez Torres (Metas Individuales y Colaborativas)
             </h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
               <a href="https://drive.google.com/file/d/1pMYpX9vcgdzJz1L64bXTqaOq5d0ZUA-y/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
@@ -1803,10 +1816,10 @@
             </div>
           </div>
 
-          <!-- Metas Individuales de Eduardo Gastelum Correa -->
+          <!-- Entregables de Eduardo Gastelum Correa -->
           <div class="space-y-2.5">
             <h4 class="font-mono text-xs font-bold text-uabcGreen uppercase border-b-2 border-uabcGreen pb-1">
-              2. Metas Individuales de Eduardo Gastelum Correa
+2. Entregables de Eduardo Gastelum Correa (Metas Individuales y Colaborativas)
             </h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
               <a href="https://drive.google.com/file/d/1ayZNQGVHF4pRVfXTM_xhGkf7BwazO6fU/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
@@ -1825,21 +1838,41 @@
                 <span><strong>Meta 2.1:</strong> Modelos de Gestión del Conocimiento (PDF)</span>
                 <span class="font-mono font-bold text-uabcGreen">⬇</span>
               </a>
+              <a href="https://drive.google.com/file/d/1WwDx9vzEepB4HcsCG_lSJWqXAE_RuGY1/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-uabcGoldLight/40 hover:bg-uabcGoldLight transition flex items-center justify-between">
+                <span><strong>Meta 2.2 (Equipo):</strong> Análisis Transformación Softtek (PDF)</span>
+                <span class="font-mono font-bold text-uabcGreen">⬇</span>
+              </a>
               <a href="https://drive.google.com/file/d/1EBj0RZ0PeUxfDHj9-Ts8kcl5RtK6By3H/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
                 <span><strong>Meta 3.1:</strong> Herramientas Tecnológicas TI (PDF)</span>
+                <span class="font-mono font-bold text-uabcGreen">⬇</span>
+              </a>
+              <a href="https://drive.google.com/file/d/1rZUj5c-bpUXDiDa6eLBNDrmAbtj-mFFW/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-uabcGoldLight/40 hover:bg-uabcGoldLight transition flex items-center justify-between">
+                <span><strong>Meta 3.2 (Equipo):</strong> Especificación Prototipo SonBXC (PDF)</span>
                 <span class="font-mono font-bold text-uabcGreen">⬇</span>
               </a>
               <a href="https://drive.google.com/file/d/1-WPq7X7qH4IuVBhRH-CZwNKpCHUzdaTk/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
                 <span><strong>Meta 4.1:</strong> Estudio de Caso Regional (PDF)</span>
                 <span class="font-mono font-bold text-uabcGreen">⬇</span>
               </a>
+              <a href="https://drive.google.com/file/d/1Qy0pDy8pxiFjI4nxno1XTigiHtTWwMeB/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-uabcGoldLight/40 hover:bg-uabcGoldLight transition flex items-center justify-between">
+                <span><strong>Meta 4.2 (Equipo):</strong> Caso CONTPAQi vs. GitLab (PDF)</span>
+                <span class="font-mono font-bold text-uabcGreen">⬇</span>
+              </a>
+              <a href="https://drive.google.com/file/d/1b4R4QVqNlnw_WqgDO3CY0GHws7sQg6a7/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-uabcGoldLight/40 hover:bg-uabcGoldLight transition flex items-center justify-between">
+                <span><strong>Meta 4.3 (Equipo):</strong> Contraste Estándares 3 Niveles (PDF)</span>
+                <span class="font-mono font-bold text-uabcGreen">⬇</span>
+              </a>
+              <a href="https://m.youtube.com/watch?v=z3A2E_JaaxQ&pp=iggCQAE%3D" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-pastelPink/30 hover:bg-pastelPink/60 transition flex items-center justify-between">
+                <span><strong>Recurso Meta 3.2:</strong> Video Demo SonBXC (YouTube)</span>
+                <span class="font-mono font-bold text-uabcGreen">▶</span>
+              </a>
             </div>
           </div>
 
-          <!-- Metas Individuales de Juan José Corrales Núñez -->
+          <!-- Entregables de Juan José Corrales Núñez -->
           <div class="space-y-2.5">
             <h4 class="font-mono text-xs font-bold text-uabcGreen uppercase border-b-2 border-uabcGreen pb-1">
-              3. Metas Individuales de Juan José Corrales Núñez
+3. Entregables de Juan José Corrales Núñez (Metas Individuales y Colaborativas)
             </h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
               <a href="https://drive.google.com/file/d/1GPVlyerRpS7vINXlZ1MT0D1wBPOCxcaP/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
@@ -1854,13 +1887,33 @@
                 <span><strong>Meta 2.1:</strong> Modelos de Gestión del Conocimiento (PDF)</span>
                 <span class="font-mono font-bold text-uabcGreen">⬇</span>
               </a>
+              <a href="https://drive.google.com/file/d/1WwDx9vzEepB4HcsCG_lSJWqXAE_RuGY1/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-uabcGoldLight/40 hover:bg-uabcGoldLight transition flex items-center justify-between">
+                <span><strong>Meta 2.2 (Equipo):</strong> Análisis Transformación Softtek (PDF)</span>
+                <span class="font-mono font-bold text-uabcGreen">⬇</span>
+              </a>
               <a href="https://drive.google.com/file/d/1MLMPIDwuv6wDymV46bI13QmY-1ithSb9/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
                 <span><strong>Meta 3.1:</strong> Herramientas Tecnológicas TI (PDF)</span>
+                <span class="font-mono font-bold text-uabcGreen">⬇</span>
+              </a>
+              <a href="https://drive.google.com/file/d/1rZUj5c-bpUXDiDa6eLBNDrmAbtj-mFFW/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-uabcGoldLight/40 hover:bg-uabcGoldLight transition flex items-center justify-between">
+                <span><strong>Meta 3.2 (Equipo):</strong> Especificación Prototipo SonBXC (PDF)</span>
                 <span class="font-mono font-bold text-uabcGreen">⬇</span>
               </a>
               <a href="https://drive.google.com/file/d/1KYv7uHzl5V9AbTsE2xbWwseSqjtZugF3/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
                 <span><strong>Meta 4.1:</strong> Estudio de Caso Regional (PDF)</span>
                 <span class="font-mono font-bold text-uabcGreen">⬇</span>
+              </a>
+              <a href="https://drive.google.com/file/d/1Qy0pDy8pxiFjI4nxno1XTigiHtTWwMeB/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-uabcGoldLight/40 hover:bg-uabcGoldLight transition flex items-center justify-between">
+                <span><strong>Meta 4.2 (Equipo):</strong> Caso CONTPAQi vs. GitLab (PDF)</span>
+                <span class="font-mono font-bold text-uabcGreen">⬇</span>
+              </a>
+              <a href="https://drive.google.com/file/d/1b4R4QVqNlnw_WqgDO3CY0GHws7sQg6a7/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-uabcGoldLight/40 hover:bg-uabcGoldLight transition flex items-center justify-between">
+                <span><strong>Meta 4.3 (Equipo):</strong> Contraste Estándares 3 Niveles (PDF)</span>
+                <span class="font-mono font-bold text-uabcGreen">⬇</span>
+              </a>
+              <a href="https://m.youtube.com/watch?v=z3A2E_JaaxQ&pp=iggCQAE%3D" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-pastelPink/30 hover:bg-pastelPink/60 transition flex items-center justify-between">
+                <span><strong>Recurso Meta 3.2:</strong> Video Demo SonBXC (YouTube)</span>
+                <span class="font-mono font-bold text-uabcGreen">▶</span>
               </a>
             </div>
           </div>
