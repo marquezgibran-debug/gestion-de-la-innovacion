@@ -149,14 +149,6 @@
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- Toast de notificación flotante (reemplazo moderno y accesible de alert) -->
-  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm y2k-window bg-white p-3 transition-all duration-200">
-    <div class="flex items-center gap-2.5">
-      <span class="inline-block w-3 h-3 rounded-full bg-uabcGreen border border-black"></span>
-      <p id="toast-message" class="font-mono text-xs font-semibold text-y2kInk">Acción completada.</p>
-    </div>
-  </div>
-
   <!-- Barra superior de estado estilo Navegador Y2K -->
   <header class="bg-white border-b-2 border-uabcGreen">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-2">
@@ -180,20 +172,26 @@
         <!-- Cabecera Institucional -->
         <div class="p-4 sm:p-6 bg-gradient-to-r from-uabcGreenLight via-white to-pastelPink">
           <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-            <!-- Emblema UABC SVG + Títulos -->
+            <!-- Logos Institucionales UABC y FCITEC + Títulos -->
             <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4">
-              <!-- Escudo institucional estilizado en SVG fiel a la paleta verde y oro UABC -->
-              <div class="w-20 h-24 flex-shrink-0 bg-white border-2 border-uabcGreen rounded-xl p-1.5 shadow-[3px_3px_0px_#D49B27] flex items-center justify-center">
-                <svg viewBox="0 0 120 145" class="w-full h-full" aria-label="Escudo Institucional UABC">
-                  <path d="M12 8 H108 V92 C108 118 85 134 60 140 C35 134 12 118 12 92 Z" fill="#FFFFFF" stroke="#006838" stroke-width="4"/>
-                  <path d="M20 16 H100 V90 C100 112 81 125 60 131 C39 125 20 112 20 90 Z" fill="#D49B27"/>
-                  <path d="M28 24 H92 V88 C92 106 76 117 60 122 C44 117 28 106 28 88 Z" fill="#006838"/>
-                  <circle cx="60" cy="46" r="11" fill="#FFF8E1"/>
-                  <circle cx="63" cy="46" r="5" fill="#1E3A8A"/>
-                  <path d="M44 62 L60 54 L76 62 M60 54 V95 M48 104 L60 95 L72 104" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-                  <rect x="44" y="102" width="32" height="10" rx="2" fill="#FFFFFF"/>
-                  <text x="60" y="14" text-anchor="middle" font-size="6.2" font-family="monospace" font-weight="bold" fill="#006838">POR LA REALIZACIÓN PLENA DEL SER</text>
-                </svg>
+              <!-- Contenedor explícito para los dos logotipos institucionales (UABC y FCITEC) -->
+              <div class="flex items-center gap-2.5 flex-shrink-0">
+                <div class="w-16 h-20 sm:w-20 sm:h-24 bg-white border-2 border-uabcGreen rounded-xl p-1.5 shadow-[3px_3px_0px_#D49B27] flex items-center justify-center overflow-hidden">
+                  <img
+                    src="logo-uabc.png"
+                    alt="Escudo Oficial UABC"
+                    class="w-full h-full object-contain"
+                    onerror="this.onerror=null; this.src='https://placehold.co/100x125/006838/FFFFFF?text=UABC';"
+                  />
+                </div>
+                <div class="w-20 h-20 sm:w-24 sm:h-24 bg-white border-2 border-uabcGreen rounded-xl p-1.5 shadow-[3px_3px_0px_#FFB7CE] flex items-center justify-center overflow-hidden">
+                  <img
+                    src="logo-fcitec.png"
+                    alt="Logotipo Oficial FCITEC UABC"
+                    class="w-full h-full object-contain"
+                    onerror="this.onerror=null; this.src='https://placehold.co/120x120/FFE4EC/006838?text=FCITEC';"
+                  />
+                </div>
               </div>
 
               <div>
@@ -215,7 +213,7 @@
             <div class="flex flex-col items-center md:items-end gap-2 flex-shrink-0">
               <div class="bg-white border-2 border-uabcGreen rounded-lg px-3 py-1.5 text-center shadow-[3px_3px_0px_#FFB7CE]">
                 <span class="block font-mono text-[10px] uppercase tracking-wider text-gray-500">Archivo Digital</span>
-                <span class="font-pixel text-xl text-uabcGreen tracking-widest">METAS [1.1 → 4.3]</span>
+                <span class="font-pixel text-xl text-uabcGreen tracking-widest">Metas [1.1 → 4.3]</span>
               </div>
               <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer"
                  class="y2k-btn inline-flex items-center gap-1.5 bg-uabcGoldLight hover:bg-uabcGold text-y2kInk font-mono text-xs font-bold px-3 py-1.5 rounded-lg">
@@ -229,24 +227,18 @@
         <!-- Marquesina Y2K informativa -->
         <div class="bg-pastelPink border-t-2 border-uabcGreen py-1 px-2 font-mono text-xs text-uabcGreen font-semibold marquee-container">
           <div class="marquee-track">
-            ★ UNIVERSIDAD AUTÓNOMA DE BAJA CALIFORNIA ★ MATERIA: GESTIÓN DE LA INNOVACIÓN ★ DOCENTE: MAYRA JANETH DURÁN RODRÍGUEZ ★ EQUIPO: GIBRÁN MÁRQUEZ TORRES, EDUARDO GASTELUM CORREA Y JUAN JOSÉ CORRALES NÚÑEZ ★ ENSENADA, BAJA CALIFORNIA — DICIEMBRE 2026 ★ ESTRUCTURA JERÁRQUICA: INICIO / UNIDADES / TEMAS / SUBTEMAS Y METAS ★
+            ★ UNIVERSIDAD AUTÓNOMA DE BAJA CALIFORNIA ★ MATERIA: GESTIÓN DE LA INNOVACIÓN ★ DOCENTE: MAYRA JANETH DURÁN RODRÍGUEZ ★ EQUIPO: EDUARDO GASTELUM CORREA, GIBRAN MARQUEZ TORRES Y JUAN JOSÉ CORRALES NÚÑEZ ★ ENSENADA, BAJA CALIFORNIA — DICIEMBRE 2026 ★ ESTRUCTURA JERÁRQUICA: INICIO / UNIDADES / TEMAS / SUBTEMAS Y METAS ★
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Navegación Principal Fija / Pegajosa -->
-    <nav aria-label="Navegación principal del repositorio" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-t border-uabcGreen shadow-sm">
+    <!-- Navegación Principal Estática -->
+    <nav aria-label="Navegación principal del repositorio" class="bg-white border-t border-uabcGreen">
       <div class="max-w-7xl mx-auto px-3 sm:px-6">
-        <div class="flex items-center justify-between py-2">
-          <!-- Botón menú móvil -->
-          <button id="mobile-menu-btn" type="button" class="lg:hidden y2k-btn bg-pastelPink px-3 py-1.5 rounded-lg font-mono text-xs font-bold text-uabcGreen flex items-center gap-2">
-            <span>☰</span>
-            <span>Menú del Sitio</span>
-          </button>
-
-          <!-- Enlaces de navegación desktop -->
-          <div id="nav-links" class="hidden lg:flex flex-wrap items-center gap-1.5 w-full justify-between">
+        <div class="py-2">
+          <!-- Enlaces de navegación estáticos siempre visibles -->
+          <div id="nav-links" class="flex flex-wrap items-center gap-1.5 w-full justify-center lg:justify-between">
             <button onclick="navigateTo('inicio')" data-nav="inicio" class="nav-tab px-3 py-1.5 rounded-lg font-mono text-xs font-bold border-2 border-uabcGreen bg-uabcGreen text-white transition">
               01. Inicio & Marco
             </button>
@@ -266,20 +258,9 @@
               06. Conclusiones & APA
             </button>
             <button onclick="navigateTo('guia')" data-nav="guia" class="nav-tab px-3 py-1.5 rounded-lg font-mono text-xs font-bold border-2 border-transparent hover:border-uabcGreen hover:bg-uabcGreenLight text-y2kInk transition">
-              07. Descargas & Mapa
+              07. Descargas PDF
             </button>
           </div>
-        </div>
-
-        <!-- Menú desplegable móvil -->
-        <div id="mobile-menu" class="hidden lg:hidden pb-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button onclick="navigateTo('inicio'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg font-mono text-xs font-bold border border-uabcGreen bg-uabcGreenLight text-uabcGreen">01. Inicio, Introducción y Marco Teórico</button>
-          <button onclick="navigateTo('unidades'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg font-mono text-xs font-bold border border-uabcGreen bg-pastelPink text-y2kInk">02. Estructura /Unidades/Temas/Metas</button>
-          <button onclick="navigateTo('diagnostico'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg font-mono text-xs font-bold border border-uabcGreen bg-uabcGoldLight text-y2kInk">03. Diagnóstico: Softtek, CONTPAQi y GitLab</button>
-          <button onclick="navigateTo('matrices'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg font-mono text-xs font-bold border border-uabcGreen bg-white text-y2kInk">04. Matrices Analíticas Comparativas</button>
-          <button onclick="navigateTo('propuesta'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg font-mono text-xs font-bold border border-uabcGreen bg-pastelPink text-y2kInk">05. Propuesta de Innovación (Piloto 8 Semanas)</button>
-          <button onclick="navigateTo('conclusiones'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg font-mono text-xs font-bold border border-uabcGreen bg-uabcGoldLight text-y2kInk">06. Conclusiones y Referencias APA 7</button>
-          <button onclick="navigateTo('guia'); toggleMobileMenu()" class="sm:col-span-2 text-left px-3 py-2 rounded-lg font-mono text-xs font-bold border border-uabcGreen bg-uabcGreen text-white">07. Descargas PDF, Mapa del Sitio y GitHub Pages</button>
         </div>
       </div>
     </nav>
@@ -317,18 +298,18 @@
         <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-3 gap-6 bg-white">
           <div class="lg:col-span-2 space-y-4">
             <div class="inline-block bg-pastelPink border border-uabcGreen rounded-full px-3 py-1 font-mono text-xs font-bold text-uabcGreen">
-              Proyecto Integrador de Fin de Cuatrimestre
+              Proyecto Integrador Final
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-y2kInk leading-snug">
               Gestión del Conocimiento e Innovación Organizacional en la Industria del Software: Análisis Comparativo Regional, Nacional e Internacional
             </h2>
             <p class="text-sm sm:text-base text-gray-700 leading-relaxed border-l-4 border-uabcGold pl-4 bg-uabcGoldLight/40 py-2 rounded-r-lg">
-              <strong>Síntesis en una frase:</strong> Evaluación crítica y adaptación situacional de prácticas internacionales de ingeniería colaborativa y documentación versionada (GitLab) para fortalecer la trazabilidad técnica y la innovación continua en organizaciones de desarrollo de software en México (CONTPAQi y Softtek Ensenada).
+              <strong>En resumen:</strong> En este proyecto evaluamos y adaptamos prácticas internacionales de ingeniería colaborativa y documentación versionada (GitLab) para fortalecer la trazabilidad técnica y la innovación continua en empresas de desarrollo de software en México (CONTPAQi y Softtek Ensenada).
             </p>
 
             <!-- Accesos Directos a las 4 Unidades -->
             <div class="pt-2">
-              <p class="font-mono text-xs font-bold text-uabcGreen uppercase mb-2">Navegación Rápida por Unidades del Curso:</p>
+              <p class="font-mono text-xs font-bold text-uabcGreen uppercase mb-2">Navegación por Unidades del Curso:</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button onclick="openUnitMeta('u1', 'm1_1')" class="y2k-btn text-left p-3 rounded-lg bg-uabcGreenLight hover:bg-uabcGreen hover:text-white group">
                   <span class="block font-mono text-[11px] font-bold opacity-80">/Unidades/Unidad_1</span>
@@ -359,13 +340,13 @@
               <div class="text-xs sm:text-sm space-y-2 bg-white p-3.5 rounded-lg border border-uabcGreen">
                 <p><span class="font-mono font-bold text-uabcGreen">Institución:</span><br/>Universidad Autónoma de Baja California (UABC)</p>
                 <p><span class="font-mono font-bold text-uabcGreen">Facultad / Programa:</span><br/>FCITEC — Licenciatura en Desarrollo de Software</p>
-                <p><span class="font-mono font-bold text-uabcGreen">Asignatura:</span><br/>Gestión de la Innovación</p>
+                <p><span class="font-mono font-bold text-uabcGreen">Materia:</span><br/>Gestión de la Innovación</p>
                 <p><span class="font-mono font-bold text-uabcGreen">Docente:</span><br/>Mayra Janeth Durán Rodríguez</p>
                 <div>
                   <span class="font-mono font-bold text-uabcGreen">Integrantes del Equipo:</span>
                   <ul class="list-disc list-inside mt-1 space-y-0.5 font-medium text-y2kInk">
-                    <li>Gibrán Márquez Torres</li>
                     <li>Eduardo Gastelum Correa</li>
+                    <li>Gibran Marquez Torres</li>
                     <li>Juan José Corrales Núñez</li>
                   </ul>
                 </div>
@@ -384,18 +365,18 @@
       <!-- Introducción -->
       <div class="y2k-window-pink">
         <div class="y2k-titlebar-pastel">
-          <span>[02_INTRODUCCION.MD] — Propósito del Repositorio y Contexto del Sector TI</span>
+          <span>[02_INTRODUCCION.MD] — Propósito de Nuestro Repositorio y Contexto del Sector TI</span>
           <span>SECCIÓN 1</span>
         </div>
         <div class="p-5 sm:p-7 space-y-4 text-sm sm:text-base text-gray-800 leading-relaxed">
           <p>
-            En la industria contemporánea de tecnologías de la información (TI), la ventaja competitiva no depende exclusivamente de adquirir infraestructura tecnológica avanzada, sino de la capacidad organizacional para capturar, organizar, transferir y aprovechar el conocimiento técnico generado a lo largo del ciclo de vida del software. Conforme las organizaciones crecen y sus arquitecturas evolucionan hacia entornos en la nube, la complejidad operativa exige mecanismos sistemáticos que eviten la pérdida de aprendizajes críticos y aseguren la continuidad de los proyectos.
+            En la industria actual de tecnologías de la información (TI), mantener una ventaja competitiva no depende únicamente de adquirir infraestructura avanzada, sino de nuestra capacidad como equipos de trabajo para capturar, organizar, transferir y aprovechar el conocimiento técnico que generamos durante todo el ciclo de vida del software. Conforme las organizaciones crecen y sus arquitecturas migran hacia la nube, la complejidad operativa exige mecanismos claros que eviten perder aprendizajes clave y aseguren la continuidad de los proyectos.
           </p>
           <p>
-            El presente repositorio técnico web sistematiza y articula los productos académicos desarrollados durante el curso de <strong>Gestión de la Innovación</strong> en la Universidad Autónoma de Baja California (UABC). Su propósito es integrar los fundamentos históricos y teóricos de la innovación con el diagnóstico empírico de organizaciones reales en tres escalas de operación: el ámbito <strong>regional</strong> mediante el Centro Global de Entrega de <strong>Softtek</strong> en Ensenada, Baja California; el ámbito <strong>nacional</strong> a través de la empresa mexicana de software contable y fiscal <strong>CONTPAQi</strong>; y el ámbito <strong>internacional</strong> representado por la plataforma global DevSecOps <strong>GitLab</strong>.
+            En este repositorio técnico web reunimos y articulamos los trabajos que desarrollamos a lo largo del curso de <strong>Gestión de la Innovación</strong> en la Universidad Autónoma de Baja California (UABC). Nuestro objetivo fue integrar los fundamentos históricos y teóricos de la innovación con el diagnóstico de organizaciones reales en tres escalas de operación: a nivel <strong>regional</strong> con el Centro Global de Entrega de <strong>Softtek</strong> en Ensenada, Baja California; a nivel <strong>nacional</strong> con la empresa mexicana de software contable y fiscal <strong>CONTPAQi</strong>; y a nivel <strong>internacional</strong> con la plataforma global DevSecOps <strong>GitLab</strong>.
           </p>
           <p>
-            A partir de la evidencia documental recolectada y de las matrices analíticas elaboradas por el equipo, este espacio presenta una propuesta de mejora técnica adaptativa orientada a fortalecer la trazabilidad de decisiones arquitectónicas, la revisión colaborativa de código y la automatización gradual de pruebas en el contexto del desarrollo de software en México.
+            A partir de la evidencia documental que recolectamos y de las matrices comparativas que elaboramos en equipo, presentamos una propuesta de mejora técnica adaptativa pensada para fortalecer la trazabilidad de decisiones arquitectónicas, la revisión colaborativa de código y la automatización gradual de pruebas en el contexto del desarrollo de software en México.
           </p>
         </div>
       </div>
@@ -514,7 +495,7 @@
 
         <div class="p-4 sm:p-6 bg-white">
           <p class="text-xs sm:text-sm text-gray-700 mb-4">
-            Seleccione una <strong>Unidad</strong> y su respectiva <strong>Meta</strong> en el árbol de directorios para visualizar la síntesis académica, recursos multimedia interactivos y el enlace directo de descarga en Google Drive.
+            Selecciona una <strong>Unidad</strong> y su respectiva <strong>Meta</strong> en el árbol de directorios para revisar la síntesis de nuestros trabajos, los recursos multimedia interactivos y el enlace directo al archivo PDF individual en Google Drive.
           </p>
 
           <!-- Selector de Unidades tipo Pestañas de Carpeta -->
@@ -564,19 +545,19 @@
                     Inicio / Unidades / Unidad 1 / Temas Históricos / Meta 1.1
                   </span>
                   <h3 class="text-lg font-bold text-y2kInk mt-2">
-                    Meta 1.1: Examinar las etapas de la Revolución Industrial y su influencia en la estructura de las organizaciones modernas y el sector de TI
+                    Meta 1.1: Analizamos las etapas de la Revolución Industrial y su influencia en las organizaciones modernas y el sector de TI
                   </h3>
-                  <p class="font-mono text-xs text-gray-500 mt-0.5">Autor: Gibrán Márquez Torres • Fecha: 20 de Septiembre 2026</p>
+                  <p class="font-mono text-xs text-gray-500 mt-0.5">Autor: Gibran Marquez Torres • Fecha: 20 de Septiembre 2026</p>
                 </div>
-                <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer"
+                <a href="https://drive.google.com/file/d/1pMYpX9vcgdzJz1L64bXTqaOq5d0ZUA-y/view?usp=drive_link" target="_blank" rel="noopener noreferrer"
                    class="y2k-btn bg-uabcGoldLight hover:bg-uabcGold px-3 py-2 rounded-lg font-mono text-xs font-bold text-y2kInk flex items-center gap-1.5">
                   <span>📄</span>
-                  <span>Descargar Reporte Meta 1.1 (Drive)</span>
+                  <span>Ver Reporte Meta 1.1 (PDF)</span>
                 </a>
               </div>
 
               <p class="text-sm text-gray-700 leading-relaxed">
-                <strong>Síntesis del reporte:</strong> La evolución de las revoluciones industriales transformó tanto los medios técnicos de producción como las estructuras organizacionales y culturales. El tránsito desde la mecanización a vapor hasta los sistemas ciberfísicos actuales dio origen a la industria de Tecnologías de la Información (TI), la cual evolucionó de la comercialización de grandes equipos físicos hacia el desarrollo ágil de software, servicios en la nube y ecosistemas colaborativos conectados en redes globales.
+                <strong>Lo que trabajamos en esta meta:</strong> Revisamos cómo la evolución de las revoluciones industriales transformó tanto los medios técnicos de producción como la forma en que se organizan las empresas. Analizamos el paso desde la mecanización a vapor hasta los sistemas ciberfísicos actuales, observando cómo la industria de Tecnologías de la Información (TI) transitó de vender grandes equipos físicos hacia el desarrollo ágil de software, servicios en la nube y ecosistemas colaborativos conectados globalmente.
               </p>
 
               <!-- Línea del Tiempo Interactiva Visual (Revoluciones Industriales 1.0 a 4.0 + Sector TI) -->
@@ -623,9 +604,9 @@
                     Inicio / Unidades / Unidad 1 / Calidad y Cultura / Meta 1.2
                   </span>
                   <h3 class="text-lg font-bold text-y2kInk mt-2">
-                    Meta 1.2: Comprender la evolución de la innovación para la transformación de las organizaciones y argumentar su impacto en la calidad y cultura organizacional
+                    Meta 1.2: Estudiamos la evolución de la innovación y argumentamos su impacto en la calidad y la cultura organizacional
                   </h3>
-                  <p class="font-mono text-xs text-gray-500 mt-0.5">Autor: Gibrán Márquez Torres • Fecha: 20 de Septiembre 2026</p>
+                  <p class="font-mono text-xs text-gray-500 mt-0.5">Autor: Gibran Marquez Torres • Fecha: 20 de Septiembre 2026</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
                   <a href="https://view.genially.com/6ab0d3b3174cc995e9edf165" target="_blank" rel="noopener noreferrer"
@@ -633,10 +614,10 @@
                     <span>🎨</span>
                     <span>Abrir Cuadro Sinóptico en Genially</span>
                   </a>
-                  <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer"
+                  <a href="https://drive.google.com/file/d/1-RxxwVZnTslgA1zOPYNqWoIJDXiavXg9/view?usp=drive_link" target="_blank" rel="noopener noreferrer"
                      class="y2k-btn bg-uabcGoldLight hover:bg-uabcGold px-3 py-2 rounded-lg font-mono text-xs font-bold text-y2kInk flex items-center gap-1.5">
                     <span>📄</span>
-                    <span>Descargar Archivo (Drive)</span>
+                    <span>Ver Reporte Meta 1.2 (PDF)</span>
                   </a>
                 </div>
               </div>
@@ -645,13 +626,13 @@
                 <div class="bg-uabcGreenLight/40 border border-uabcGreen rounded-xl p-4 space-y-2">
                   <h4 class="font-bold text-uabcGreen">Efecto en Cadena sobre la Calidad del Software</h4>
                   <p>
-                    La innovación en el desarrollo de software no se limita a la estética de interfaz ni a la adopción superficial de tendencias; constituye un proceso integral que determina <em>cómo</em> se construyen las soluciones y cuál es la mentalidad de los equipos. Un entorno seguro para la experimentación incentiva el uso de automatización y métodos ágiles, generando código más limpio, menor incidencia de defectos y plazos de entrega sostenibles.
+                    En nuestro análisis vimos que innovar en el desarrollo de software va mucho más allá de la apariencia de una interfaz o de seguir modas; es un proceso que define <em>cómo</em> construimos las soluciones y cuál es la mentalidad de nuestro equipo. Cuando existe confianza para experimentar, se incentiva la automatización y el trabajo ágil, logrando código más limpio, menos errores y entregas sostenibles.
                   </p>
                 </div>
                 <div class="bg-pastelPink/40 border border-uabcGreen rounded-xl p-4 space-y-2">
                   <h4 class="font-bold text-uabcGreen">Cultura Organizacional y Resistencia al Cambio</h4>
                   <p>
-                    La adquisición de herramientas tecnológicas avanzadas resulta insuficiente si persiste el temor al cambio entre los colaboradores. La apropiación real ocurre cuando el equipo adopta y adapta las tecnologías a su flujo cotidiano, elevando la mantenibilidad y seguridad del producto final. Puedes explorar el esquema visual completo en el <a href="https://view.genially.com/6ab0d3b3174cc995e9edf165" target="_blank" rel="noopener noreferrer" class="underline font-bold text-uabcGreen">Cuadro Sinóptico en Genially</a>.
+                    También reflexionamos sobre cómo adquirir herramientas avanzadas no basta si las personas tienen miedo al cambio. La apropiación real sucede cuando el equipo adopta y adapta las tecnologías a su trabajo diario, elevando la mantenibilidad y seguridad del software. Puedes explorar el esquema visual completo en nuestro <a href="https://view.genially.com/6ab0d3b3174cc995e9edf165" target="_blank" rel="noopener noreferrer" class="underline font-bold text-uabcGreen">Cuadro Sinóptico en Genially</a>.
                   </p>
                 </div>
               </div>
@@ -684,23 +665,23 @@
                     Inicio / Unidades / Unidad 2 / Modelos Teóricos / Meta 2.1
                   </span>
                   <h3 class="text-lg font-bold text-y2kInk mt-2">
-                    Meta 2.1: Evaluar los modelos de gestión del conocimiento y su pertinencia estratégica en el contexto de la industria del software global
+                    Meta 2.1: Comparamos y evaluamos los modelos de gestión del conocimiento y su pertinencia en la industria del software
                   </h3>
-                  <p class="font-mono text-xs text-gray-500 mt-0.5">Autor: Gibrán Márquez Torres • Fecha: 04 de Octubre 2026</p>
+                  <p class="font-mono text-xs text-gray-500 mt-0.5">Autor: Gibran Marquez Torres • Fecha: 04 de Octubre 2026</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
                   <button onclick="navigateTo('matrices'); switchMatrixTab('modelos')" class="y2k-btn bg-pastelPink hover:bg-pastelPinkMid px-3 py-2 rounded-lg font-mono text-xs font-bold text-uabcGreen">
                     📊 Ver Cuadro Comparativo Completo
                   </button>
-                  <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer"
+                  <a href="https://drive.google.com/file/d/1IJ2eAdexU6pJZ_twraozjRUXFbAmZA1X/view?usp=drive_link" target="_blank" rel="noopener noreferrer"
                      class="y2k-btn bg-uabcGoldLight hover:bg-uabcGold px-3 py-2 rounded-lg font-mono text-xs font-bold text-y2kInk">
-                    📄 Descargar PDF (Drive)
+                    📄 Ver Reporte Meta 2.1 (PDF)
                   </a>
                 </div>
               </div>
 
               <p class="text-sm text-gray-700 leading-relaxed">
-                <strong>Síntesis del análisis:</strong> Se contrastaron cuatro marcos fundamentales para administrar el conocimiento en organizaciones de software: el <strong>Modelo SECI</strong> de Nonaka y Takeuchi (conversión continua entre conocimiento tácito y explícito mediante socialización, externalización, combinación e internalización); el <strong>Modelo de Karl Wiig</strong> (ciclo estructurado de creación, captura, codificación, almacenamiento, distribución, aplicación y evaluación); el <strong>Modelo Holístico de la CEPAL</strong> (centrado en las personas, comunidades de práctica y revisión posterior a la acción); y la <strong>Teoría Social Cognitiva de Albert Bandura</strong> (aprendizaje por observación, modelado y autoeficacia en la adopción tecnológica).
+                <strong>Lo que trabajamos en esta meta:</strong> Contrastamos cuatro marcos fundamentales para administrar el conocimiento en equipos de software: el <strong>Modelo SECI</strong> de Nonaka y Takeuchi (conversión continua entre conocimiento tácito y explícito mediante socialización, externalización, combinación e internalización); el <strong>Modelo de Karl Wiig</strong> (ciclo de creación, captura, codificación, almacenamiento, distribución, aplicación y evaluación); el <strong>Modelo Holístico de la CEPAL</strong> (centrado en las personas, comunidades de práctica y revisión posterior a la acción); y la <strong>Teoría Social Cognitiva de Albert Bandura</strong> (aprendizaje por observación, modelado y autoeficacia al adoptar tecnología).
               </p>
             </div>
 
@@ -712,13 +693,13 @@
                     Inicio / Unidades / Unidad 2 / Trayectorias Digitales / Meta 2.2
                   </span>
                   <h3 class="text-lg font-bold text-y2kInk mt-2">
-                    Meta 2.2: Categorizar los modelos de innovación y las trayectorias de transformación digital presentes en la industria del software nacional e internacional
+                    Meta 2.2: Categorizamos los modelos de innovación y la trayectoria de transformación digital en la industria del software (Caso Softtek)
                   </h3>
-                  <p class="font-mono text-xs text-gray-500 mt-0.5">Equipo: Eduardo Gastelum, Gibrán Márquez, Juan José Corrales • Fecha: 10 de Octubre 2026</p>
+                  <p class="font-mono text-xs text-gray-500 mt-0.5">Equipo: Eduardo Gastelum Correa, Gibran Marquez Torres, Juan José Corrales Núñez • Fecha: 10 de Octubre 2026</p>
                 </div>
-                <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer"
+                <a href="https://drive.google.com/file/d/1WwDx9vzEepB4HcsCG_lSJWqXAE_RuGY1/view?usp=drive_link" target="_blank" rel="noopener noreferrer"
                    class="y2k-btn bg-uabcGoldLight hover:bg-uabcGold px-3 py-2 rounded-lg font-mono text-xs font-bold text-y2kInk">
-                  📄 Descargar Análisis Softtek (Drive)
+                  📄 Ver Reporte Meta 2.2 (PDF)
                 </a>
               </div>
 
@@ -726,19 +707,19 @@
                 <div class="border border-uabcGreen rounded-xl p-3.5 bg-uabcGreenLight/40">
                   <h4 class="font-bold text-uabcGreen mb-1">Modelo de Innovación Híbrida (Softtek)</h4>
                   <p class="text-gray-700">
-                    Fundada en 1982 en Monterrey y creadora del modelo <em>nearshore</em> (con nodo en Ensenada, B.C.), Softtek combina desarrollo propietario interno —como la plataforma de automatización cognitiva e IA <strong>FRIDA</strong>— con innovación abierta mediante <strong>Softtek Open Lab</strong> y cocreación bajo Design Thinking.
+                    Analizamos cómo Softtek (fundada en 1982 en Monterrey y creadora del modelo <em>nearshore</em>, con sede en Ensenada, B.C.) combina desarrollo interno propietario —como su plataforma de automatización cognitiva e IA <strong>FRIDA</strong>— con innovación abierta mediante <strong>Softtek Open Lab</strong> y cocreación bajo Design Thinking.
                   </p>
                 </div>
                 <div class="border border-uabcGreen rounded-xl p-3.5 bg-uabcGoldLight/40">
                   <h4 class="font-bold text-uabcGreen mb-1">Estadio de Transformación Digital</h4>
                   <p class="text-gray-700">
-                    Opera en un nivel de transformación digital madura: transitó de vender "horas hombre" a ofrecer "Evolución Digital Acelerada" y soluciones SaaS apoyadas en AWS, Azure, UiPath, Automation Anywhere, marcos Lean-Agile, DevSecOps y principios de Calidad 4.0.
+                    Identificamos que opera en un nivel de transformación digital madura: pasó de vender "horas hombre" a ofrecer "Evolución Digital Acelerada" y soluciones SaaS apoyadas en AWS, Azure, UiPath, Automation Anywhere, marcos Lean-Agile, DevSecOps y Calidad 4.0.
                   </p>
                 </div>
                 <div class="border border-uabcGreen rounded-xl p-3.5 bg-pastelPink/40">
-                  <h4 class="font-bold text-uabcGreen mb-1">Barreras Identificadas</h4>
+                  <h4 class="font-bold text-uabcGreen mb-1">Barreras que Detectamos</h4>
                   <p class="text-gray-700">
-                    Escasez y migración de talento especializado (especialmente en Ensenada hacia California), competencia global (TCS, Infosys, Globant), resistencia técnica de arquitecturas <em>legacy</em> de clientes y exigencias críticas de ciberseguridad en la nube.
+                    Observamos retos importantes por la escasez y migración de talento especializado (especialmente en Ensenada hacia California), competencia global (TCS, Infosys, Globant), resistencia técnica de sistemas <em>legacy</em> de clientes y altas exigencias de ciberseguridad en la nube.
                   </p>
                 </div>
               </div>
@@ -771,22 +752,22 @@
                     Inicio / Unidades / Unidad 3 / Infraestructura TI / Meta 3.1
                   </span>
                   <h3 class="text-lg font-bold text-y2kInk mt-2">
-                    Meta 3.1: Categorizar las herramientas tecnológicas emergentes para las organizaciones en el sector de desarrollo de software
+                    Meta 3.1: Clasificamos y comparamos herramientas tecnológicas emergentes en el desarrollo de software (GitLab vs. Jira)
                   </h3>
-                  <p class="font-mono text-xs text-gray-500 mt-0.5">Autor: Gibrán Márquez Torres • Fecha: 25 de Octubre 2026</p>
+                  <p class="font-mono text-xs text-gray-500 mt-0.5">Autor: Gibran Marquez Torres • Fecha: 25 de Octubre 2026</p>
                 </div>
-                <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer"
+                <a href="https://drive.google.com/file/d/1xQGO8DE-zzV4GPw3EcI4AgRUH8rVvHvq/view?usp=drive_link" target="_blank" rel="noopener noreferrer"
                    class="y2k-btn bg-uabcGoldLight hover:bg-uabcGold px-3 py-2 rounded-lg font-mono text-xs font-bold text-y2kInk">
-                  📄 Descargar Reporte Meta 3.1 (Drive)
+                  📄 Ver Reporte Meta 3.1 (PDF)
                 </a>
               </div>
 
               <p class="text-sm text-gray-700 leading-relaxed">
-                <strong>Síntesis del reporte:</strong> Centralizar el conocimiento mediante plataformas tecnológicas adecuadas reduce hasta en un <strong>35%</strong> el tiempo destinado a buscar información y eleva la productividad del equipo entre un <strong>20% y 25%</strong>. Se clasificaron las herramientas en cuatro categorías (<em>Comunicación y Colaboración, Almacenamiento, Repositorios de Código e Interactivas/Automatización</em>) y se realizó un análisis crítico comparativo entre <strong>GitLab</strong> (unificación de control de versiones distribuido, Merge Requests, escaneo estático SAST y pipelines CI/CD) y <strong>Jira</strong> (gestión ágil Scrum/Kanban, trazabilidad de historias de usuario y permisos basados en roles).
+                <strong>Lo que trabajamos en esta meta:</strong> Documentamos cómo centralizar el conocimiento mediante plataformas tecnológicas adecuadas reduce hasta en un <strong>35%</strong> el tiempo dedicado a buscar información y eleva la productividad del equipo entre un <strong>20% y 25%</strong>. Clasificamos las herramientas en cuatro categorías (<em>Comunicación y Colaboración, Almacenamiento, Repositorios de Código e Interactivas/Automatización</em>) y realizamos un análisis comparativo entre <strong>GitLab</strong> (control de versiones distribuido, Merge Requests, escaneo estático SAST y pipelines CI/CD) y <strong>Jira</strong> (gestión ágil Scrum/Kanban, trazabilidad de historias de usuario y permisos basados en roles).
               </p>
             </div>
 
-            <!-- Meta 3.2 (Prototipo SonBXC + Video YouTube) -->
+            <!-- Meta 3.2 (Prototipo SonBXC + Video Local GitHub / YouTube) -->
             <div id="meta-content-m3_2" class="meta-card hidden border-2 border-uabcGreen rounded-xl p-5 bg-white space-y-4">
               <div class="flex flex-wrap items-start justify-between gap-3 border-b pb-3 border-gray-200">
                 <div>
@@ -794,18 +775,18 @@
                     Inicio / Unidades / Unidad 3 / Prototipo Digital / Meta 3.2
                   </span>
                   <h3 class="text-lg font-bold text-y2kInk mt-2">
-                    Meta 3.2: Construir soluciones digitales integrales para la gestión del conocimiento mediante la convergencia de herramientas de colaboración, multimedia y plataformas interactivas
+                    Meta 3.2: Diseñamos y construimos la solución digital SonBXC para gestionar el conocimiento técnico en equipos de desarrollo
                   </h3>
-                  <p class="font-mono text-xs text-gray-500 mt-0.5">Producto Digital: SonBXC • Equipo: Gibrán Márquez, Juan Corrales, Eduardo Gastelum • 01/11/2026</p>
+                  <p class="font-mono text-xs text-gray-500 mt-0.5">Producto Digital: SonBXC • Equipo: Eduardo Gastelum Correa, Gibran Marquez Torres, Juan José Corrales Núñez • 01/11/2026</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
                   <a href="https://m.youtube.com/watch?v=z3A2E_JaaxQ&pp=iggCQAE%3D" target="_blank" rel="noopener noreferrer"
                      class="y2k-btn bg-pastelPink hover:bg-pastelPinkMid px-3 py-2 rounded-lg font-mono text-xs font-bold text-uabcGreen">
                     ▶ Ver en YouTube
                   </a>
-                  <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer"
+                  <a href="https://drive.google.com/file/d/1rZUj5c-bpUXDiDa6eLBNDrmAbtj-mFFW/view?usp=drive_link" target="_blank" rel="noopener noreferrer"
                      class="y2k-btn bg-uabcGoldLight hover:bg-uabcGold px-3 py-2 rounded-lg font-mono text-xs font-bold text-y2kInk">
-                    📄 Especificación Técnica (Drive)
+                    📄 Ver Especificación Meta 3.2 (PDF)
                   </a>
                 </div>
               </div>
@@ -813,10 +794,10 @@
               <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
                 <div class="space-y-3 text-xs sm:text-sm text-gray-700">
                   <p>
-                    <strong>Descripción de SonBXC:</strong> Plataforma web diseñada para mitigar la pérdida de conocimiento técnico cuando un colaborador cambia de puesto o abandona la empresa. Integra cinco módulos principales: <em>Comunidad Técnica, Documentación, Biblioteca y Repositorios, Capacitación y Perfiles de Usuario</em>.
+                    <strong>Nuestro prototipo SonBXC:</strong> Desarrollamos esta plataforma web pensando en evitar que se pierda el conocimiento técnico cuando un compañero cambia de puesto o deja la empresa. Integramos cinco módulos principales: <em>Comunidad Técnica, Documentación, Biblioteca y Repositorios, Capacitación y Perfiles de Usuario</em>.
                   </p>
                   <div class="bg-uabcGreenLight/50 border border-uabcGreen rounded-lg p-3 space-y-1.5">
-                    <p class="font-mono text-xs font-bold text-uabcGreen">Arquitectura Tecnológica & Modelo SECI:</p>
+                    <p class="font-mono text-xs font-bold text-uabcGreen">Arquitectura que Definimos & Modelo SECI:</p>
                     <ul class="list-disc list-inside space-y-1 text-xs">
                       <li><strong>Stack Técnico:</strong> Frontend en <em>React + TypeScript</em>, Backend en <em>C# con ASP.NET Core Web API</em> (RBAC y HTTPS), Base de Datos en <em>MySQL</em> e integración con <em>GitLab</em> y servidor interno de manuales.</li>
                       <li><strong>Socialización:</strong> Foros y mentorías en Comunidad Técnica.</li>
@@ -827,13 +808,13 @@
                   </div>
                 </div>
 
-                <!-- Reproductor embebido del Video de la Meta 3.2 -->
+                <!-- Reproductor del Video de la Meta 3.2 directamente desde el enlace de YouTube -->
                 <div class="border-2 border-uabcGreen rounded-xl overflow-hidden bg-black shadow-[4px_4px_0px_#FFB7CE]">
                   <div class="bg-uabcGreen text-white font-mono text-[11px] px-3 py-1 flex justify-between items-center">
-                    <span>[VIDEO_DEMO_SONBXC.MP4]</span>
+                    <span>[YOUTUBE_SONBXC]</span>
                     <span>Meta 3.2</span>
                   </div>
-                  <div class="aspect-video w-full">
+                  <div id="sonbxc-video-wrapper" class="aspect-video w-full bg-black">
                     <iframe
                       class="w-full h-full"
                       src="https://www.youtube.com/embed/z3A2E_JaaxQ"
@@ -877,17 +858,17 @@
                     Inicio / Unidades / Unidad 4 / Ámbito Regional / Meta 4.1
                   </span>
                   <h3 class="text-lg font-bold text-y2kInk mt-2">
-                    Meta 4.1: Formular estrategias de aprendizaje organizacional mediante el estudio de casos en la industria de TI para la creación de soluciones digitales de gestión del conocimiento
+                    Meta 4.1: Diagnosticamos el traspaso de conocimiento en Softtek Ensenada y formulamos estrategias de aprendizaje organizacional
                   </h3>
                   <p class="font-mono text-xs text-gray-500 mt-0.5">Caso: Softtek Ensenada (Smart Pods) • Fecha: 14 de Noviembre 2026</p>
                 </div>
-                <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer"
+                <a href="https://drive.google.com/file/d/1lAeAK45hRrypw2_LlX72lkOc4gqLWmEU/view?usp=drive_link" target="_blank" rel="noopener noreferrer"
                    class="y2k-btn bg-uabcGoldLight hover:bg-uabcGold px-3 py-2 rounded-lg font-mono text-xs font-bold text-y2kInk">
-                  📄 Descargar Reporte Meta 4.1 (Drive)
+                  📄 Ver Reporte Meta 4.1 (PDF)
                 </a>
               </div>
               <p class="text-sm text-gray-700 leading-relaxed">
-                <strong>Síntesis del diagnóstico regional:</strong> En el Centro Global de Entrega de Softtek en Ensenada, las células ágiles (<em>Smart Pods</em>) enfrentan dependencia del conocimiento tácito de programadores <em>senior</em> y riesgos de continuidad ante la rotación transfronteriza hacia California (traspasos acelerados en la última semana, guías dispersas en carpetas personales y diagramas desfasados). Se propuso integrar tableros automatizados de entrega técnica en <strong>Monday.com</strong>, revisiones por pares y CI/CD en <strong>GitHub/GitLab</strong>, una base de conocimiento viva (<strong>Wiki/Notion/Drive</strong>) y <strong>diagramas UML</strong> versionados.
+                <strong>Lo que trabajamos en esta meta:</strong> En nuestro estudio regional sobre el Centro Global de Entrega de Softtek en Ensenada, analizamos cómo las células ágiles (<em>Smart Pods</em>) dependen del conocimiento tácito de los programadores <em>senior</em> y enfrentan riesgos de continuidad cuando ocurre rotación transfronteriza hacia California (traspasos acelerados en la última semana, guías dispersas en carpetas personales y diagramas desactualizados). Por ello propusimos integrar tableros automatizados de entrega técnica en <strong>Monday.com</strong>, revisiones por pares y CI/CD en <strong>GitHub/GitLab</strong>, una base de conocimiento viva (<strong>Wiki/Notion/Drive</strong>) y <strong>diagramas UML</strong> versionados.
               </p>
             </div>
 
@@ -899,7 +880,7 @@
                     Inicio / Unidades / Unidad 4 / Nacional vs. Internacional / Meta 4.2
                   </span>
                   <h3 class="text-lg font-bold text-y2kInk mt-2">
-                    Meta 4.2: Valorar los modelos de gestión del conocimiento y de innovación en la industria de TI mediante el juicio crítico de casos reales en los ámbitos regional, nacional e internacional
+                    Meta 4.2: Comparamos y valoramos los modelos de gestión del conocimiento e innovación de CONTPAQi y GitLab
                   </h3>
                   <p class="font-mono text-xs text-gray-500 mt-0.5">Casos: CONTPAQi (México) vs. GitLab (Internacional) • Fecha: 22 de Noviembre 2026</p>
                 </div>
@@ -907,14 +888,14 @@
                   <button onclick="navigateTo('propuesta')" class="y2k-btn bg-pastelPink hover:bg-pastelPinkMid px-3 py-2 rounded-lg font-mono text-xs font-bold text-uabcGreen">
                     🚀 Ver Propuesta Piloto 8 Semanas
                   </button>
-                  <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer"
+                  <a href="https://drive.google.com/file/d/1Qy0pDy8pxiFjI4nxno1XTigiHtTWwMeB/view?usp=drive_link" target="_blank" rel="noopener noreferrer"
                      class="y2k-btn bg-uabcGoldLight hover:bg-uabcGold px-3 py-2 rounded-lg font-mono text-xs font-bold text-y2kInk">
-                    📄 Descargar Reporte Meta 4.2 (Drive)
+                    📄 Ver Reporte Meta 4.2 (PDF)
                   </a>
                 </div>
               </div>
               <p class="text-sm text-gray-700 leading-relaxed">
-                <strong>Síntesis del juicio crítico:</strong> Se analizaron las prácticas públicas de <strong>CONTPAQi</strong> (Base de Conocimiento con cartas y notas técnicas, plataforma <em>CONTPAQi Kursa</em>, programa de intraemprendimiento <em>Reto Eureka</em> con <em>Working Backwards</em> y SDKs) frente a <strong>GitLab</strong> (cultura 100% remota <em>Handbook First</em>, comunicación asíncrona, <em>issues</em>, <em>merge requests</em>, pipelines CI/CD y co-creación <em>open-source</em>). Con base en Cantner et al. (2009) y Payró-Campos y Fuentes Vasconcelos (2021), se diseñó un modelo piloto de 8 semanas para adaptar cinco prácticas de GitLab al entorno de CONTPAQi sin generar sobrecarga burocrática.
+                <strong>Lo que trabajamos en esta meta:</strong> Contrastamos las prácticas documentadas de <strong>CONTPAQi</strong> (Base de Conocimiento con cartas y notas técnicas, plataforma <em>CONTPAQi Kursa</em>, programa de intraemprendimiento <em>Reto Eureka</em> con <em>Working Backwards</em> y SDKs) frente a <strong>GitLab</strong> (cultura 100% remota <em>Handbook First</em>, comunicación asíncrona, <em>issues</em>, <em>merge requests</em>, pipelines CI/CD y co-creación <em>open-source</em>). Apoyándonos en Cantner et al. (2009) y Payró-Campos y Fuentes Vasconcelos (2021), diseñamos una propuesta piloto de 8 semanas para adaptar cinco prácticas de GitLab al entorno de CONTPAQi sin generar sobrecarga administrativa.
               </p>
             </div>
 
@@ -926,7 +907,7 @@
                     Inicio / Unidades / Unidad 4 / Síntesis Multinivel / Meta 4.3
                   </span>
                   <h3 class="text-lg font-bold text-y2kInk mt-2">
-                    Meta 4.3: Contrastar los estándares de gestión del conocimiento y modelos de innovación en la industria de TI en los niveles regional, nacional e internacional
+                    Meta 4.3: Contrastamos los estándares de gestión del conocimiento e innovación en los niveles regional, nacional e internacional
                   </h3>
                   <p class="font-mono text-xs text-gray-500 mt-0.5">Contraste Integral de 10 Variables Estratégicas • Fecha: 28 de Noviembre 2026</p>
                 </div>
@@ -934,14 +915,14 @@
                   <button onclick="navigateTo('matrices'); switchMatrixTab('tres-niveles')" class="y2k-btn bg-uabcGreen text-white hover:bg-emerald-800 px-3 py-2 rounded-lg font-mono text-xs font-bold">
                     📊 Abrir Matriz de 10 Variables
                   </button>
-                  <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer"
+                  <a href="https://drive.google.com/file/d/1b4R4QVqNlnw_WqgDO3CY0GHws7sQg6a7/view?usp=drive_link" target="_blank" rel="noopener noreferrer"
                      class="y2k-btn bg-uabcGoldLight hover:bg-uabcGold px-3 py-2 rounded-lg font-mono text-xs font-bold text-y2kInk">
-                    📄 Descargar Reporte Meta 4.3 (Drive)
+                    📄 Ver Reporte Meta 4.3 (PDF)
                   </a>
                 </div>
               </div>
               <p class="text-sm text-gray-700 leading-relaxed">
-                <strong>Síntesis del contraste multinivel:</strong> Al triangular las evidencias empíricas de <strong>Softtek Ensenada (Regional)</strong>, <strong>CONTPAQi (Nacional)</strong> y <strong>GitLab (Internacional)</strong> a través de 10 variables estratégicas, se confirma que las tres organizaciones convergen en la innovación incremental centrada en el cliente, el uso de arquitecturas en la nube y metodologías ágiles. Sin embargo, persiste una asimetría estructural en los ámbitos regional y nacional entre la madurez tecnológica de los productos ofrecidos al cliente y la estandarización interna para documentar decisiones arquitectónicas ("el porqué" del código) y blindar la memoria técnica ante la rotación de personal o los cambios regulatorios del SAT.
+                <strong>Lo que trabajamos en esta meta:</strong> Integramos los hallazgos de nuestras investigaciones previas sobre <strong>Softtek Ensenada (Regional)</strong>, <strong>CONTPAQi (Nacional)</strong> y <strong>GitLab (Internacional)</strong> en una matriz de 10 variables estratégicas. Confirmamos que las tres organizaciones coinciden en impulsar la innovación incremental centrada en el cliente, el uso de arquitecturas en la nube y metodologías ágiles; sin embargo, identificamos una brecha importante en los ámbitos regional y nacional entre la tecnología ofrecida al cliente y la estandarización interna para documentar decisiones arquitectónicas ("el porqué" del código) y proteger la memoria técnica ante la rotación de personal o los cambios fiscales del SAT.
               </p>
             </div>
           </div>
@@ -961,7 +942,7 @@
 
         <div class="p-5 sm:p-7 space-y-6">
           <p class="text-sm text-gray-700 leading-relaxed">
-            A continuación se presenta el diagnóstico técnico y organizacional de las organizaciones estudiadas por el equipo, diferenciando sus prácticas documentadas de gestión del conocimiento, mecanismos de innovación, retos tecnológicos y brechas detectadas.
+            En este apartado reunimos el diagnóstico técnico y organizacional que elaboramos sobre las tres empresas estudiadas en el curso, diferenciando sus prácticas de gestión del conocimiento, mecanismos de innovación, retos tecnológicos y las brechas que detectamos.
           </p>
 
           <!-- Tarjetas Comparativas de los Tres Casos -->
@@ -1144,12 +1125,12 @@
                   </tr>
                   <tr class="hover:bg-pastelPink/20 bg-y2kBg">
                     <td class="p-3 font-bold text-uabcGreen border-r border-gray-200">2. Innovación Abierta y Ecosistemas Externos</td>
-                    <td class="p-3 border-r border-gray-200">Colaboración operativa directa con clientes internacionales (EE. UU./California) bajo esquema nearshore para sistemas legacy y nube. Vinculación académica local: Información no identificada en los estudios previos.</td>
+                    <td class="p-3 border-r border-gray-200">Colaboración operativa directa con clientes internacionales (EE. UU./California) bajo esquema nearshore para sistemas legacy y nube. En los estudios previos sobre la sede local no se documentaron convenios formales con universidades.</td>
                     <td class="p-3 border-r border-gray-200">Apertura moderada mediante kits de desarrollo (SDK) para integradores, ecosistema comercial superior a 6,000 distribuidores y canales para propuestas de mejora de usuarios.</td>
                     <td class="p-3 border-r border-gray-200">Innovación abierta estructural mediante código abierto (open-source), contribuciones externas de una comunidad de más de 50 millones de usuarios vía merge requests y programa Co-Create.</td>
                     <td class="p-3 border-r border-gray-200">Reconocimiento de que los actores externos (clientes, integradores o comunidades) aportan conocimiento clave para perfeccionar las soluciones tecnológicas.</td>
                     <td class="p-3 border-r border-gray-200">GitLab integra la co-creación en el código fuente y flujos abiertos; CONTPAQi canaliza la apertura vía SDK y distribuidores; Softtek se centra en la co-ejecución operativa con clientes corporativos.</td>
-                    <td class="p-3">Oportunidad en los ámbitos regional y nacional para formalizar esquemas de co-creación técnica y alianzas de triple hélice sin comprometer la propiedad intelectual.</td>
+                    <td class="p-3">Oportunidad en los ámbitos regional y nacional para formalizar esquemas de co-creación técnica y alianzas con universidades sin comprometer la propiedad intelectual.</td>
                   </tr>
                   <tr class="hover:bg-pastelPink/20">
                     <td class="p-3 font-bold text-uabcGreen border-r border-gray-200">3. Innovación Cerrada y Capacidades Internas</td>
@@ -1172,7 +1153,7 @@
                   <tr class="hover:bg-pastelPink/20">
                     <td class="p-3 font-bold text-uabcGreen border-r border-gray-200">5. Herramientas de Gestión del Conocimiento</td>
                     <td class="p-3 border-r border-gray-200">Repositorios Git, plataformas corporativas globales, mensajería interna, carpetas compartidas en la nube y hojas de seguimiento (propuesta: Monday.com, GitHub/GitLab, Wiki y UML).</td>
-                    <td class="p-3 border-r border-gray-200">Portal Base de Conocimiento (manuales, cartas y notas técnicas), plataforma CONTPAQi Kursa y documentación SDK. Herramientas internas de desarrollo: Información no identificada en estudios previos.</td>
+                    <td class="p-3 border-r border-gray-200">Portal Base de Conocimiento (manuales, cartas y notas técnicas), plataforma CONTPAQi Kursa y documentación SDK. Dado que no publica su flujo interno de desarrollo, este aspecto queda fuera del alcance documental público.</td>
                     <td class="p-3 border-r border-gray-200">GitLab Handbook (manual corporativo vivo versionado), repositorios Git con issues, epics, merge requests, registros ADR y pipelines CI/CD unificados.</td>
                     <td class="p-3 border-r border-gray-200">Uso de repositorios digitales, bases documentales y plataformas de formación en línea para resguardar y difundir conocimiento explícito.</td>
                     <td class="p-3 border-r border-gray-200">GitLab unifica código, operación y manuales en un entorno versionado; CONTPAQi orienta sus herramientas visibles hacia usuarios y distribuidores; Softtek fragmenta la documentación operativa.</td>
@@ -1207,12 +1188,12 @@
                   </tr>
                   <tr class="hover:bg-pastelPink/20">
                     <td class="p-3 font-bold text-uabcGreen border-r border-gray-200">9. Rol de Pymes, Universidades y Ecosistema</td>
-                    <td class="p-3 border-r border-gray-200">Gran empresa global: Nodo nearshore y absorción de talento local. Clientes: Demandan soporte legacy y nube. Pymes, universidades y gobierno: Información no identificada en estudios previos.</td>
+                    <td class="p-3 border-r border-gray-200">Gran empresa global: Nodo nearshore y absorción de talento local. Clientes: Demandan soporte legacy y nube. En nuestra revisión documental de la sede local no se registró vinculación directa con pymes ni instituciones académicas.</td>
                     <td class="p-3 border-r border-gray-200">Empresa nacional consolidada: Provee infraestructura de software. Pymes: Segmento principal (&gt;1.2 millones). Distribuidores: &gt;6,000 aliados. Gobierno (SAT): Detona cambios normativos.</td>
-                    <td class="p-3 border-r border-gray-200">Empresa global: Provee plataforma DevSecOps. Empresas clientes: Participan en Co-Create. Comunidad abierta: Contribuye al código. Universidades y gobierno: No identificado en estudios previos.</td>
+                    <td class="p-3 border-r border-gray-200">Empresa global: Provee plataforma DevSecOps. Empresas clientes: Participan en Co-Create. Comunidad abierta: Contribuye al código. En la documentación consultada sobre GitLab no se detallan programas directos con gobiernos o universidades locales.</td>
                     <td class="p-3 border-r border-gray-200">Centralidad de las empresas tractoras de TI y de los clientes/usuarios como impulsores de demanda y validación tecnológica.</td>
                     <td class="p-3 border-r border-gray-200">En México, el Estado (vía SAT) y las pymes condicionan la hoja de ruta técnica; a nivel internacional, la comunidad open-source actúa como ecosistema ampliado; a nivel regional, predomina exportación de servicios.</td>
-                    <td class="p-3">Escasa evidencia en los estudios previos sobre articulación sistemática con universidades (Triple Hélice), representando una oportunidad para fortalecer el talento y la base analítica.</td>
+                    <td class="p-3">Escasa articulación sistemática con universidades en los casos estudiados, lo que representa una oportunidad clara para fortalecer el talento y la vinculación académica.</td>
                   </tr>
                   <tr class="hover:bg-pastelPink/20 bg-y2kBg">
                     <td class="p-3 font-bold text-uabcGreen border-r border-gray-200">10. Oportunidades de Mejora</td>
@@ -1232,7 +1213,7 @@
           <div id="mpanel-contpaqi-gitlab" class="matrix-panel hidden space-y-4">
             <div class="bg-pastelPink/50 p-3.5 rounded-xl border border-uabcGreen">
               <h3 class="font-bold text-base text-uabcGreen">Tabla Comparativa Directa: CONTPAQi (México) vs. GitLab (Internacional) — Meta 4.2</h3>
-              <p class="text-xs text-gray-700">Comparación basada en documentación pública oficial verificada por el equipo (no representa auditoría interna).</p>
+              <p class="text-xs text-gray-700">Cuadro elaborado por nuestro equipo a partir de la documentación oficial publicada por ambas empresas.</p>
             </div>
             <div class="overflow-x-auto border-2 border-uabcGreen rounded-xl">
               <table class="min-w-full text-xs sm:text-sm text-left border-collapse">
@@ -1271,7 +1252,7 @@
                   </tr>
                   <tr class="hover:bg-uabcGreenLight/30 bg-y2kBg">
                     <td class="p-3 font-bold text-uabcGreen border-r border-gray-200">Automatización y DevOps</td>
-                    <td class="p-3 border-r border-gray-200">No se identificó información pública suficiente para evaluar sus procesos internos de CI/CD.</td>
+                    <td class="p-3 border-r border-gray-200">CONTPAQi no hace públicos los detalles técnicos de sus pipelines internos de integración continua.</td>
                     <td class="p-3">Plataforma con pipelines (.gitlab-ci.yml), pruebas automatizadas y controles de integración.</td>
                   </tr>
                   <tr class="hover:bg-uabcGreenLight/30">
@@ -1403,9 +1384,9 @@
 
         <div class="p-5 sm:p-7 space-y-6">
           <div class="bg-pastelPink/50 border-2 border-uabcGreen rounded-xl p-4 space-y-2">
-            <h3 class="font-bold text-lg text-uabcGreen">Objetivo de la Propuesta Técnica Adaptativa</h3>
+            <h3 class="font-bold text-lg text-uabcGreen">Objetivo de Nuestra Propuesta Técnica Adaptativa</h3>
             <p class="text-sm text-gray-800 leading-relaxed">
-              Diseñar un <strong>modelo piloto de gestión del conocimiento técnico</strong> de ocho semanas para un equipo de desarrollo de <strong>CONTPAQi</strong> (enfocado inicialmente en el mantenimiento o actualización de un producto, como facturación electrónica), mediante la adaptación gradual de cinco prácticas internacionales de <strong>GitLab</strong>. El propósito es mejorar la trazabilidad de cambios normativos y técnicos, fortalecer la transferencia de conocimiento y facilitar la colaboración sin reemplazar la infraestructura existente ni generar sobrecarga administrativa.
+              Diseñamos un <strong>modelo piloto de gestión del conocimiento técnico</strong> de ocho semanas para un equipo de desarrollo de <strong>CONTPAQi</strong> (enfocado inicialmente en el mantenimiento o actualización de un producto, como facturación electrónica), adaptando de forma gradual cinco prácticas internacionales de <strong>GitLab</strong>. Nuestro propósito es mejorar la trazabilidad de cambios normativos y técnicos, fortalecer la transferencia de conocimiento y facilitar la colaboración sin reemplazar su infraestructura actual ni generar carga burocrática extra.
             </p>
           </div>
 
@@ -1544,9 +1525,6 @@
                   </tbody>
                 </table>
               </div>
-              <p class="text-[11px] text-gray-600 italic">
-                Nota: Los porcentajes y tiempos constituyen metas propuestas para evaluación piloto (validables durante la Semana 1) y consideran medidas preventivas contra resistencia al cambio, exceso burocrático y exposición de datos confidenciales.
-              </p>
             </div>
           </div>
         </div>
@@ -1560,26 +1538,26 @@
       <!-- Acordeón de Conclusiones -->
       <div class="y2k-window">
         <div class="y2k-titlebar">
-          <span>[07_CONCLUSIONES_DEL_EQUIPO.TXT] — Hallazgos Principales y Reflexiones</span>
+          <span>[07_CONCLUSIONES_DEL_EQUIPO.TXT] — Nuestros Hallazgos y Reflexiones</span>
           <span>ACORDEÓN INTERACTIVO</span>
         </div>
         <div class="p-5 sm:p-7 space-y-3">
           <p class="text-sm text-gray-700 mb-3">
-            Haga clic en cada apartado para desplegar la síntesis general y las conclusiones individuales documentadas por los integrantes del equipo tras el análisis multinivel.
+            Haz clic en cada apartado para desplegar nuestra síntesis general y las conclusiones individuales que redactamos tras el análisis de los tres casos.
           </p>
 
           <!-- Acordeón Item 1: Síntesis General -->
           <div class="border-2 border-uabcGreen rounded-xl overflow-hidden">
             <button onclick="toggleAccordion('acc-general')" class="w-full flex items-center justify-between p-3.5 bg-uabcGreen text-white font-mono text-xs sm:text-sm font-bold text-left">
-              <span>★ Síntesis General de Hallazgos y Valor de la Propuesta</span>
+              <span>★ Síntesis General de Nuestros Hallazgos</span>
               <span id="icon-acc-general">−</span>
             </button>
             <div id="acc-general" class="p-4 bg-white text-sm text-gray-700 space-y-2 leading-relaxed">
               <p>
-                El estudio transversal de las Unidades 1 a 4 demuestra que la madurez operativa y la capacidad de innovación en la industria del software no dependen únicamente de adquirir herramientas en la nube o adoptar marcos ágiles, sino de institucionalizar mecanismos ligeros y auditables que conviertan el conocimiento tácito de los desarrolladores en activos explícitos compartidos.
+                A lo largo de las cuatro unidades de la materia comprobamos que la madurez operativa y la capacidad de innovación en la industria del software no dependen únicamente de adquirir herramientas en la nube o adoptar marcos ágiles, sino de establecer mecanismos ligeros y claros que conviertan el conocimiento tácito de los desarrolladores en activos compartidos por todo el equipo.
               </p>
               <p>
-                Mientras que plataformas internacionales como <strong>GitLab</strong> integran la documentación (<em>Handbook First</em>), la revisión de código y la automatización CI/CD dentro de su flujo cotidiano, organizaciones en los ámbitos regional (<strong>Softtek Ensenada</strong>) y nacional (<strong>CONTPAQi</strong>) enfrentan vulnerabilidades específicas —como la migración transfronteriza de talento senior o la presión por cambios fiscales del SAT— que exigen adaptar selectivamente estas prácticas mediante pilotos medibles de bajo costo burocrático.
+                Mientras que plataformas internacionales como <strong>GitLab</strong> integran la documentación (<em>Handbook First</em>), la revisión de código y la automatización CI/CD dentro de su trabajo diario, las organizaciones en los ámbitos regional (<strong>Softtek Ensenada</strong>) y nacional (<strong>CONTPAQi</strong>) enfrentan retos muy puntuales —como la migración transfronteriza de talento senior o la presión por cambios fiscales del SAT— que requieren adaptar selectivamente estas prácticas mediante pilotos medibles y sin burocracia innecesaria.
               </p>
             </div>
           </div>
@@ -1600,10 +1578,10 @@
             </div>
           </div>
 
-          <!-- Acordeón Item 3: Gibrán Márquez Torres -->
+          <!-- Acordeón Item 3: Gibran Marquez Torres -->
           <div class="border-2 border-uabcGreen rounded-xl overflow-hidden">
             <button onclick="toggleAccordion('acc-gibran')" class="w-full flex items-center justify-between p-3.5 bg-uabcGoldLight text-y2kInk font-mono text-xs sm:text-sm font-bold text-left">
-              <span>👤 Conclusión Individual — Gibrán Márquez Torres</span>
+              <span>👤 Conclusión Individual — Gibran Marquez Torres</span>
               <span id="icon-acc-gibran">+</span>
             </button>
             <div id="acc-gibran" class="hidden p-4 bg-white text-sm text-gray-700 space-y-2 leading-relaxed">
@@ -1637,14 +1615,10 @@
       <!-- Referencias en Formato APA 7 -->
       <div class="y2k-window-pink">
         <div class="y2k-titlebar-pastel">
-          <span>[08_REFERENCIAS_APA7.BIB] — Fuentes Verificadas del Proyecto</span>
-          <button onclick="copyAllReferences()" class="bg-uabcGreen text-white px-2.5 py-0.5 rounded text-[11px] hover:bg-emerald-800">
-            📋 Copiar Todas (APA 7)
-          </button>
+          <span>Referencias Formato APA 7</span>
         </div>
         <div class="p-5 sm:p-7 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <p class="text-xs text-gray-600">Listado consolidado en formato APA 7 a partir de los documentos verificados de las Unidades 1 a 4.</p>
+          <div class="flex justify-end">
             <input type="text" id="search-apa" onkeyup="filterApaList(this.value)" placeholder="Buscar autor o año..."
                    class="border-2 border-uabcGreen rounded-lg px-3 py-1.5 font-mono text-xs bg-white focus:outline-none" />
           </div>
@@ -1684,7 +1658,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECCIÓN 07: DESCARGA DE REPORTES, MAPA DEL SITIO Y GUÍA GITHUB PAGES  -->
+    <!-- SECCIÓN 07: DESCARGA DE REPORTES (PDF)                                -->
     <!-- ===================================================================== -->
     <section id="view-guia" class="page-view hidden space-y-6">
       <!-- Centro de Descargas en Google Drive -->
@@ -1708,107 +1682,50 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-            <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
+            <a href="https://drive.google.com/file/d/1pMYpX9vcgdzJz1L64bXTqaOq5d0ZUA-y/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
               <span><strong>Meta 1.1:</strong> Revoluciones Industriales y TI (PDF)</span>
               <span class="font-mono font-bold text-uabcGreen">⬇</span>
             </a>
-            <a href="https://view.genially.com/6ab0d3b3174cc995e9edf165" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
-              <span><strong>Meta 1.2:</strong> Cuadro Sinóptico Interact. (Genially)</span>
-              <span class="font-mono font-bold text-uabcGreen">↗</span>
+            <a href="https://drive.google.com/file/d/1-RxxwVZnTslgA1zOPYNqWoIJDXiavXg9/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
+              <span><strong>Meta 1.2:</strong> Evolución, Calidad y Cultura (PDF)</span>
+              <span class="font-mono font-bold text-uabcGreen">⬇</span>
             </a>
-            <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
+            <a href="https://drive.google.com/file/d/1IJ2eAdexU6pJZ_twraozjRUXFbAmZA1X/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
               <span><strong>Meta 2.1:</strong> Cuadro Modelos de GC (PDF)</span>
               <span class="font-mono font-bold text-uabcGreen">⬇</span>
             </a>
-            <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
+            <a href="https://drive.google.com/file/d/1WwDx9vzEepB4HcsCG_lSJWqXAE_RuGY1/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
               <span><strong>Meta 2.2:</strong> Análisis Transformación Softtek (PDF)</span>
               <span class="font-mono font-bold text-uabcGreen">⬇</span>
             </a>
-            <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
+            <a href="https://drive.google.com/file/d/1xQGO8DE-zzV4GPw3EcI4AgRUH8rVvHvq/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
               <span><strong>Meta 3.1:</strong> Herramientas TI: GitLab vs. Jira (PDF)</span>
               <span class="font-mono font-bold text-uabcGreen">⬇</span>
             </a>
-            <a href="https://m.youtube.com/watch?v=z3A2E_JaaxQ&pp=iggCQAE%3D" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
-              <span><strong>Meta 3.2:</strong> Prototipo SonBXC (Video YouTube)</span>
-              <span class="font-mono font-bold text-uabcGreen">▶</span>
+            <a href="https://drive.google.com/file/d/1rZUj5c-bpUXDiDa6eLBNDrmAbtj-mFFW/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
+              <span><strong>Meta 3.2:</strong> Especificación Prototipo SonBXC (PDF)</span>
+              <span class="font-mono font-bold text-uabcGreen">⬇</span>
             </a>
-            <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
+            <a href="https://drive.google.com/file/d/1lAeAK45hRrypw2_LlX72lkOc4gqLWmEU/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
               <span><strong>Meta 4.1:</strong> Caso Regional Softtek Ensenada (PDF)</span>
               <span class="font-mono font-bold text-uabcGreen">⬇</span>
             </a>
-            <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
+            <a href="https://drive.google.com/file/d/1Qy0pDy8pxiFjI4nxno1XTigiHtTWwMeB/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
               <span><strong>Meta 4.2:</strong> Caso CONTPAQi vs. GitLab (PDF)</span>
               <span class="font-mono font-bold text-uabcGreen">⬇</span>
             </a>
-            <a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
+            <a href="https://drive.google.com/file/d/1b4R4QVqNlnw_WqgDO3CY0GHws7sQg6a7/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-white hover:bg-pastelPink/40 transition flex items-center justify-between">
               <span><strong>Meta 4.3:</strong> Contraste Estándares 3 Niveles (PDF)</span>
               <span class="font-mono font-bold text-uabcGreen">⬇</span>
             </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Entregables Metodológicos: Mapa del Sitio y Checklist de Publicación -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Mapa del Sitio -->
-        <div class="y2k-window-pink">
-          <div class="y2k-titlebar-pastel">
-            <span>[MAPA_DEL_SITIO.TREE] — Estructura de Páginas y Subpáginas</span>
-            <span>ARQUITECTURA WEB</span>
-          </div>
-          <div class="p-5 font-mono text-xs text-gray-800 space-y-2 bg-white">
-            <pre class="bg-y2kBg p-3.5 rounded-lg border border-uabcGreen overflow-x-auto leading-relaxed">
-Inicio/
-├── 01_Portada_e_Introduccion/
-├── 02_Marco_Teorico/ (GC, SECI, Cantner et al., DevOps, Oslo)
-├── 03_Unidades/
-│   ├── Unidad_1_Conocimiento_Innovacion_Modelos/
-│   │   ├── Tema_1.1_Revoluciones_Industriales -> Meta_1.1 (Línea Tiempo + PDF)
-│   │   └── Tema_1.2_Cultura_y_Calidad -> Meta_1.2 (Genially + PDF)
-│   ├── Unidad_2_Herramientas_GC_Transformacion/
-│   │   ├── Tema_2.1_Modelos_de_GC -> Meta_2.1 (Cuadro 4 Modelos + PDF)
-│   │   └── Tema_2.2_Transformacion_Digital -> Meta_2.2 (Softtek + PDF)
-│   ├── Unidad_3_Herramientas_TI_Soluciones/
-│   │   ├── Tema_3.1_Herramientas_Emergentes -> Meta_3.1 (GitLab vs Jira + PDF)
-│   │   └── Tema_3.2_Soluciones_Integrales -> Meta_3.2 (SonBXC + Video YT)
-│   └── Unidad_4_Estudio_Casos_Organizacionales/
-│       ├── Tema_4.1_Ambito_Regional -> Meta_4.1 (Softtek Ensenada + PDF)
-│       ├── Tema_4.2_Ambito_Nacional_Internacional -> Meta_4.2 (CONTPAQi/GitLab)
-│       └── Tema_4.3_Contraste_Multinivel -> Meta_4.3 (Matriz 10 Variables)
-├── 04_Diagnostico_Casos/ (Softtek, CONTPAQi, GitLab)
-├── 05_Matrices_Analiticas/ (4 Tablas Interactivas)
-├── 06_Propuesta_Innovacion/ (Piloto 8 Semanas CONTPAQi)
-├── 07_Conclusiones_y_Referencias_APA7/
-└── 08_Descargas_Drive_y_Guia_Publicacion/</pre>
-          </div>
-        </div>
-
-        <!-- Lista de Verificación y Paso a Paso GitHub Pages -->
-        <div class="y2k-window">
-          <div class="y2k-titlebar">
-            <span>[DEPLOY_GITHUB_PAGES.SH] — Guía y Lista de Verificación</span>
-            <span>PUBLICACIÓN</span>
-          </div>
-          <div class="p-5 text-xs sm:text-sm text-gray-800 space-y-3 bg-white">
-            <h4 class="font-bold text-uabcGreen">Paso a Paso para Publicar en GitHub Pages:</h4>
-            <ol class="list-decimal list-inside space-y-1.5 text-xs">
-              <li>Ingrese a su repositorio: <code class="bg-pastelPink px-1.5 py-0.5 rounded font-mono">github.com/marquezgibran-debug/gestion-de-la-innovacion</code>.</li>
-              <li>Haga clic en <strong>Add file → Create new file</strong> (o suba el archivo descargado).</li>
-              <li>Nombre el archivo exactamente como <code class="bg-uabcGoldLight px-1.5 py-0.5 rounded font-mono font-bold">index.html</code> y pegue todo el código HTML generado.</li>
-              <li>Haga clic en <strong>Commit changes</strong> sobre la rama <code class="font-mono">main</code>.</li>
-              <li>Vaya a <strong>Settings → Pages</strong>; en <em>Build and deployment</em> seleccione <strong>Deploy from a branch</strong>, elija la rama <code class="font-mono">main</code> y carpeta <code class="font-mono">/ (root)</code>, y guarde.</li>
-              <li>Espere 1–2 minutos y verifique su URL pública: <a href="https://marquezgibran-debug.github.io/gestion-de-la-innovacion/" target="_blank" rel="noopener noreferrer" class="underline font-bold text-uabcGreen break-all">https://marquezgibran-debug.github.io/gestion-de-la-innovacion/</a>.</li>
-            </ol>
-
-            <div class="pt-2 border-t border-gray-200">
-              <h4 class="font-bold text-uabcGreen mb-1.5">Lista de Verificación Final Antes de Entregar:</h4>
-              <ul class="space-y-1 text-xs">
-                <li>✅ Permisos de la carpeta de Google Drive configurados en <em>"Cualquier persona con el enlace puede ver"</em>.</li>
-                <li>✅ Enlaces externos probados (Genially Meta 1.2, Video YouTube Meta 3.2 y Drive).</li>
-                <li>✅ Datos institucionales completos (UABC, FCITEC, Docente Mayra Janeth Durán Rodríguez, 3 integrantes).</li>
-                <li>✅ Navegación responsiva verificada tanto en computadora como en teléfono móvil.</li>
-              </ul>
-            </div>
+            <a href="https://view.genially.com/6ab0d3b3174cc995e9edf165" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-pastelPink/30 hover:bg-pastelPink/60 transition flex items-center justify-between">
+              <span><strong>Recurso Meta 1.2:</strong> Cuadro Sinóptico (Genially)</span>
+              <span class="font-mono font-bold text-uabcGreen">↗</span>
+            </a>
+            <a href="https://m.youtube.com/watch?v=z3A2E_JaaxQ&pp=iggCQAE%3D" target="_blank" rel="noopener noreferrer" class="border border-uabcGreen rounded-lg p-3 bg-pastelPink/30 hover:bg-pastelPink/60 transition flex items-center justify-between">
+              <span><strong>Recurso Meta 3.2:</strong> Video Demo SonBXC (YouTube)</span>
+              <span class="font-mono font-bold text-uabcGreen">▶</span>
+            </a>
           </div>
         </div>
       </div>
@@ -1816,16 +1733,12 @@ Inicio/
 
   </main>
 
-  <!-- Pie de Página Institucional Y2K -->
+  <!-- Pie de Página Institucional -->
   <footer class="bg-white border-t-2 border-uabcGreen mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-700">
       <div class="text-center sm:text-left">
         <p class="font-bold text-uabcGreen">Universidad Autónoma de Baja California • Facultad de Ciencias de la Ingeniería y Tecnología (FCITEC)</p>
-        <p class="font-mono text-[11px] text-gray-600">Gestión de la Innovación • Docente: Mayra Janeth Durán Rodríguez • Equipo: Gibrán Márquez, Eduardo Gastelum, Juan José Corrales</p>
-      </div>
-      <div class="flex items-center gap-2 font-mono text-[11px]">
-        <span class="px-2.5 py-1 rounded bg-pastelPink border border-uabcGreen font-bold text-uabcGreen">HTML5 + Tailwind</span>
-        <span class="px-2.5 py-1 rounded bg-uabcGoldLight border border-uabcGreen font-bold text-y2kInk">Y2K Academic Edition</span>
+        <p class="font-mono text-[11px] text-gray-600">Gestión de la Innovación • Docente: Mayra Janeth Durán Rodríguez • Equipo: Eduardo Gastelum Correa, Gibran Marquez Torres, Juan José Corrales Núñez</p>
       </div>
     </div>
   </footer>
@@ -1842,20 +1755,6 @@ Inicio/
     setInterval(updateY2KClock, 1000);
     updateY2KClock();
 
-    // Notificación Toast sin utilizar alert()
-    let toastTimeout;
-    function showToast(msg) {
-      const box = document.getElementById('toast-box');
-      const text = document.getElementById('toast-message');
-      if (!box || !text) return;
-      text.textContent = msg;
-      box.classList.remove('hidden');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        box.classList.add('hidden');
-      }, 3200);
-    }
-
     // Navegación principal entre vistas
     const breadcrumbLabels = {
       inicio: '/ Portada, Introducción y Marco Teórico',
@@ -1863,8 +1762,8 @@ Inicio/
       diagnostico: '/ Diagnóstico Organizacional (CONTPAQi, GitLab y Softtek)',
       matrices: '/ Matrices Analíticas Comparativas',
       propuesta: '/ Propuesta de Innovación Técnica (Piloto 8 Semanas)',
-      conclusiones: '/ Conclusiones del Equipo y Referencias APA 7',
-      guia: '/ Descargas PDF, Mapa del Sitio y Publicación GitHub Pages'
+      conclusiones: '/ Conclusiones del Equipo y Referencias Formato APA 7',
+      guia: '/ Descargas de Reportes Técnicos (PDF)'
     };
 
     function navigateTo(viewId) {
@@ -1894,13 +1793,6 @@ Inicio/
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    // Alternar menú móvil
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      if (menu) menu.classList.toggle('hidden');
-    }
-    document.getElementById('mobile-menu-btn')?.addEventListener('click', toggleMobileMenu);
 
     // Selección de Unidad dentro de /Unidades
     function selectUnit(unitId) {
@@ -1985,24 +1877,6 @@ Inicio/
       document.querySelectorAll('#apa-list .apa-item').forEach(item => {
         item.style.display = item.textContent.toLowerCase().includes(filter) ? '' : 'none';
       });
-    }
-
-    // Copiar referencias APA 7 al portapapeles usando document.execCommand('copy')
-    function copyAllReferences() {
-      const items = Array.from(document.querySelectorAll('#apa-list .apa-item'))
-        .map(el => el.textContent.trim())
-        .join('\n\n');
-      const tempArea = document.createElement('textarea');
-      tempArea.value = items;
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Referencias APA 7 copiadas al portapapeles.');
-      } catch (err) {
-        showToast('No se pudo copiar automáticamente. Seleccione el texto manualmente.');
-      }
-      document.body.removeChild(tempArea);
     }
   </script>
 </body>
