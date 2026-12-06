@@ -1,20 +1,603 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gestión de la Innovación</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#146b4a">
+  <meta name="description" content="Repositorio académico de Gestión de la Innovación: conocimiento, innovación y transformación digital en la industria del software.">
+  <title>Gestión de la Innovación | Repositorio UABC</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #176b4d;
+      --green-dark: #104c39;
+      --green-soft: #dcefe1;
+      --yellow: #f3d95b;
+      --yellow-soft: #fff5bd;
+      --pink: #f3c9d8;
+      --pink-soft: #fff0f5;
+      --ink: #19372c;
+      --muted: #587268;
+      --paper: #fffefa;
+      --line: #c8dacf;
+      --shadow: 0 12px 30px rgba(24, 76, 57, .10);
+      --mono: "Courier New", Courier, monospace;
+      --sans: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(243, 201, 216, .5) 0 2px, transparent 3px) 0 0 / 28px 28px,
+        linear-gradient(135deg, #f8fff8, #fffefa 42%, #fff8f8);
+      font: 16px/1.65 var(--sans);
+    }
+    a { color: var(--green-dark); }
+    a:hover { color: #a14c73; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid #bf6387;
+      outline-offset: 3px;
+    }
+    .skip-link {
+      position: absolute; left: -9999px; top: .5rem; z-index: 20;
+      padding: .6rem 1rem; background: var(--yellow); color: var(--ink);
+    }
+    .skip-link:focus { left: .5rem; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      border-bottom: 2px solid var(--green);
+      background: rgba(255, 254, 250, .96);
+      box-shadow: 0 4px 14px rgba(16, 76, 57, .08);
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      width: min(1180px, calc(100% - 2rem)); margin: auto;
+      min-height: 66px; display: flex; align-items: center; gap: 1.4rem;
+    }
+    .brand {
+      display: flex; align-items: center; gap: .65rem; flex-shrink: 0;
+      text-decoration: none; font: bold .9rem var(--mono); letter-spacing: -.03em;
+    }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center;
+      border: 2px solid var(--green); border-radius: 50%;
+      background: var(--yellow); box-shadow: 3px 3px 0 var(--pink);
+      color: var(--green-dark); font-size: .78rem;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: .25rem; margin-left: auto; }
+    .nav-links a {
+      padding: .45rem .65rem; border-radius: 999px;
+      text-decoration: none; font-size: .82rem; font-weight: 700;
+    }
+    .nav-links a:hover { background: var(--green-soft); }
+    main { width: min(1120px, calc(100% - 2rem)); margin: auto; }
+    .hero {
+      position: relative; overflow: hidden; margin: 2.2rem 0 3rem;
+      padding: clamp(2rem, 6vw, 5rem); border: 2px solid var(--green);
+      border-radius: 28px 28px 70px 28px;
+      background: linear-gradient(120deg, rgba(220, 239, 225, .96), rgba(255, 245, 189, .88) 65%, rgba(243, 201, 216, .8));
+      box-shadow: 8px 8px 0 var(--green), var(--shadow);
+    }
+    .hero::after {
+      content: "www"; position: absolute; right: 3%; bottom: -1.2rem;
+      color: rgba(23, 107, 77, .09); font: bold clamp(5rem, 16vw, 12rem) var(--mono);
+      letter-spacing: -.12em; pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-block; margin: 0 0 .7rem; padding: .25rem .7rem;
+      border: 1px dashed var(--green); border-radius: 4px;
+      background: var(--paper); color: var(--green-dark);
+      font: bold .75rem var(--mono); letter-spacing: .1em; text-transform: uppercase;
+    }
+    h1, h2, h3, h4 { color: var(--green-dark); line-height: 1.2; }
+    h1 { max-width: 760px; margin: .2rem 0 1rem; font-size: clamp(2.5rem, 7vw, 5.2rem); letter-spacing: -.055em; }
+    h2 { margin: 0 0 .75rem; font-size: clamp(1.7rem, 4vw, 2.5rem); letter-spacing: -.035em; }
+    h3 { margin: 0 0 .5rem; font-size: 1.2rem; }
+    h4 { margin: 1.3rem 0 .4rem; }
+    p { margin: .5rem 0 1rem; }
+    .hero-lede { max-width: 720px; font-size: clamp(1.05rem, 2vw, 1.3rem); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.3rem 0; }
+    .chip {
+      display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .7rem;
+      border: 1px solid var(--green); border-radius: 999px; background: var(--paper);
+      font-size: .82rem; font-weight: 700;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.2rem; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: .45rem;
+      min-height: 44px; padding: .65rem 1rem; border: 2px solid var(--green);
+      border-radius: 7px; background: var(--green); color: white;
+      font-weight: 700; text-decoration: none; box-shadow: 3px 3px 0 var(--yellow);
+    }
+    .button:hover { background: var(--green-dark); color: white; transform: translateY(-1px); }
+    .button.secondary { background: var(--paper); color: var(--green-dark); }
+    .button.secondary:hover { background: var(--yellow-soft); color: var(--green-dark); }
+    section { margin: 0 0 4rem; }
+    .section-head { max-width: 790px; margin-bottom: 1.3rem; }
+    .section-kicker { color: #a14c73; font: bold .75rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .section-intro { color: var(--muted); font-size: 1.05rem; }
+    .rule { width: 82px; height: 5px; margin: .9rem 0 1rem; border-radius: 9px; background: linear-gradient(90deg, var(--green), var(--yellow), var(--pink)); }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
+    .card {
+      grid-column: span 4; padding: 1.15rem; border: 1px solid var(--line);
+      border-radius: 14px; background: rgba(255, 254, 250, .94); box-shadow: var(--shadow);
+    }
+    .card.wide { grid-column: span 6; }
+    .card.full { grid-column: 1 / -1; }
+    .card p:last-child { margin-bottom: 0; }
+    .icon {
+      display: inline-grid; width: 32px; height: 32px; margin-bottom: .7rem;
+      place-items: center; border: 1px solid var(--green); border-radius: 9px;
+      background: var(--yellow-soft); font: bold 1rem var(--mono);
+    }
+    .callout {
+      margin: 1rem 0; padding: 1rem 1.2rem; border-left: 5px solid var(--green);
+      border-radius: 0 10px 10px 0; background: var(--green-soft);
+    }
+    .callout.pink { border-color: #bd6387; background: var(--pink-soft); }
+    .callout.yellow { border-color: #b69a1e; background: var(--yellow-soft); }
+    .muted, .fine-print { color: var(--muted); }
+    .fine-print { font-size: .88rem; }
+    .tree { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; }
+    .tree a {
+      min-height: 98px; padding: .8rem; border: 1px solid var(--line);
+      border-radius: 10px; background: white; text-decoration: none;
+    }
+    .tree a:hover { border-color: var(--green); background: var(--yellow-soft); }
+    .tree strong { display: block; color: var(--green-dark); }
+    .tree span { color: var(--muted); font-size: .82rem; }
+    .unit {
+      margin: 1rem 0; border: 1px solid var(--line); border-radius: 15px;
+      background: var(--paper); box-shadow: var(--shadow); overflow: hidden;
+    }
+    .unit > summary {
+      display: flex; justify-content: space-between; gap: 1rem; align-items: center;
+      padding: 1.1rem 1.2rem; background: linear-gradient(90deg, var(--green-soft), #fffdf1);
+      cursor: pointer; list-style: none;
+    }
+    .unit > summary::-webkit-details-marker { display: none; }
+    .unit > summary::after { content: "+"; color: var(--green); font: bold 1.5rem var(--mono); }
+    .unit[open] > summary::after { content: "−"; }
+    .unit-body { padding: .4rem 1.2rem 1.2rem; }
+    .goal {
+      margin: .9rem 0; padding: 1rem; border: 1px dashed #b5cfc0;
+      border-radius: 11px; background: #fff;
+    }
+    .goal-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
+    .goal-title strong { color: #a14c73; font: bold .86rem var(--mono); }
+    .goal p { margin: .4rem 0 .7rem; }
+    .goal-links { display: flex; flex-wrap: wrap; gap: .7rem; font-size: .88rem; }
+    .timeline { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .timeline::before {
+      content: ""; position: absolute; top: 20px; left: 8%; right: 8%; height: 3px;
+      background: linear-gradient(90deg, var(--pink), var(--yellow), var(--green));
+    }
+    .company { position: relative; padding-top: 2.8rem; }
+    .company::before {
+      content: ""; position: absolute; top: 10px; left: 1rem; width: 18px; height: 18px;
+      border: 3px solid white; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 0 2px var(--green);
+    }
+    .company-card { height: 100%; padding: 1rem; border: 1px solid var(--line); border-radius: 13px; background: white; }
+    .company-tag { color: #a14c73; font: bold .75rem var(--mono); text-transform: uppercase; }
+    .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .8rem; }
+    .tab {
+      padding: .6rem .9rem; border: 1px solid var(--green); border-radius: 6px;
+      background: white; color: var(--green-dark); font: bold .85rem var(--sans); cursor: pointer;
+    }
+    .tab[aria-selected="true"] { background: var(--green); color: white; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    table { width: 100%; min-width: 690px; border-collapse: collapse; }
+    caption { padding: .8rem; text-align: left; color: var(--muted); font-size: .87rem; }
+    th, td { padding: .8rem; border-bottom: 1px solid #e0ebe3; text-align: left; vertical-align: top; }
+    th { background: var(--green); color: white; font-size: .88rem; }
+    tbody tr:nth-child(even) { background: #f7fbf7; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .matrix-panel[hidden] { display: none; }
+    .pill {
+      display: inline-block; padding: .12rem .5rem; border-radius: 999px;
+      background: var(--pink-soft); color: #7b3654; font-size: .78rem; font-weight: 700;
+    }
+    .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+    .step {
+      position: relative; min-height: 150px; padding: 1rem;
+      border: 1px solid var(--line); border-radius: 12px; background: white;
+    }
+    .step::before {
+      counter-increment: step; content: "0" counter(step);
+      display: block; margin-bottom: .7rem; color: #a14c73; font: bold 1.2rem var(--mono);
+    }
+    .checklist { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem 1rem; padding: 0; list-style: none; }
+    .checklist li { padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: white; }
+    .checklist li::before { content: "□"; margin-right: .55rem; color: var(--green); font-weight: bold; }
+    .references { padding-left: 1.2rem; }
+    .references li { margin: .7rem 0; padding-left: .2rem; }
+    footer { margin-top: 4rem; padding: 2rem 1rem; border-top: 2px solid var(--green); background: var(--green-dark); color: #f7fff8; text-align: center; }
+    footer a { color: var(--yellow); }
+    .back-top { display: inline-block; margin-top: .5rem; }
+    @media (max-width: 820px) {
+      .topbar-inner { align-items: flex-start; flex-direction: column; gap: .35rem; padding: .55rem 0; }
+      .nav-links { margin: 0; }
+      .nav-links a { padding: .35rem .5rem; font-size: .78rem; }
+      .card { grid-column: span 6; }
+      .tree { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      main { width: min(100% - 1.15rem, 1120px); }
+      .hero { margin: 1rem 0 2.2rem; padding: 1.4rem; border-radius: 18px 18px 42px 18px; box-shadow: 4px 4px 0 var(--green); }
+      .card, .card.wide { grid-column: 1 / -1; }
+      .timeline { grid-template-columns: 1fr; gap: .4rem; }
+      .timeline::before { top: 18px; bottom: 20px; left: 9px; right: auto; width: 3px; height: auto; }
+      .company { padding: 0 0 0 2rem; }
+      .company::before { top: .8rem; left: 0; }
+      .steps, .checklist { grid-template-columns: 1fr; }
+      .tree { grid-template-columns: 1fr 1fr; }
+      .tree a { min-height: 85px; }
+      .unit > summary { padding: .9rem; }
+      .unit-body { padding: .25rem .8rem .9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Gestión de la Innovación</h1>
-  <p>Repositorio técnico web del equipo.</p>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="topbar" id="inicio">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Gestión de la Innovación, volver al inicio">
+        <span class="brand-mark" aria-hidden="true">UABC</span>
+        <span>GESTIÓN<br>DE LA INNOVACIÓN</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#introduccion">Introducción</a>
+        <a href="#unidades">Unidades</a>
+        <a href="#marco-teorico">Marco teórico</a>
+        <a href="#diagnostico">Diagnóstico</a>
+        <a href="#matrices">Matrices</a>
+        <a href="#propuesta">Propuesta</a>
+        <a href="#referencias">Referencias</a>
+      </nav>
+    </div>
+  </header>
 
-  <nav>
-    <a href="#">Inicio</a>
-    <a href="#">Diagnóstico</a>
-    <a href="#">Matrices analíticas</a>
-    <a href="#">Propuesta de innovación</a>
-    <a href="#">Referencias</a>
-  </nav>
+  <main id="contenido">
+    <section class="hero" aria-labelledby="titulo-principal">
+      <p class="eyebrow">Repositorio académico · Internet 2000s edition</p>
+      <h1 id="titulo-principal">Gestión de la Innovación</h1>
+      <p class="hero-lede">Un recorrido por la gestión del conocimiento y la innovación en la industria del software, desde los conceptos y herramientas hasta el análisis de Softtek, CONTPAQi y GitLab.</p>
+      <div class="hero-meta" aria-label="Datos del proyecto">
+        <span class="chip">Universidad Autónoma de Baja California</span>
+        <span class="chip">Docente: Mayra Janeth Durán Rodríguez</span>
+        <span class="chip">[Periodo y fecha de entrega]</span>
+      </div>
+      <p><strong>Integrantes:</strong> Gibran Márquez Torres, Eduardo Gastelum Correa y Juan José Corrales Núñez.</p>
+      <div class="actions">
+        <a class="button" href="#unidades">Explorar unidades <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir carpeta de entregables ↗</a>
+      </div>
+    </section>
+
+    <section id="introduccion">
+      <div class="section-head">
+        <span class="section-kicker">01 / Contexto</span>
+        <h2>Introducción</h2><div class="rule"></div>
+        <p class="section-intro">Este repositorio reúne y organiza las evidencias del curso en una consulta digital accesible.</p>
+      </div>
+      <div class="callout">
+        <p>El propósito del sitio es presentar los conceptos, diagnósticos, matrices analíticas y propuestas elaborados por el equipo para estudiar cómo las organizaciones de software crean, comparten y aprovechan conocimiento para innovar. La secuencia de las unidades conecta la evolución de la industria con las herramientas tecnológicas y el análisis de casos.</p>
+      </div>
+      <p>La gestión del conocimiento permite comprender cómo se genera, documenta, comparte y aplica la experiencia organizacional. En una industria caracterizada por productos digitales y cambios tecnológicos, estos procesos se relacionan con las prácticas de desarrollo, la colaboración entre equipos y la capacidad de aprender de los proyectos. El trabajo contrasta el caso regional de Softtek Ensenada, el caso nacional de CONTPAQi y la plataforma internacional GitLab; el alcance de cada diagnóstico corresponde a las evidencias académicas reunidas por el equipo.</p>
+      <p>La propuesta resultante busca adaptar prácticas de documentación versionada, revisión colaborativa y automatización gradual al contexto de CONTPAQi. Se presenta como una propuesta académica y piloto sugerido, no como una implementación realizada ni como un resultado medido.</p>
+    </section>
+
+    <section id="mapa">
+      <div class="section-head">
+        <span class="section-kicker">Mapa del sitio</span>
+        <h2>De Inicio a las metas</h2><div class="rule"></div>
+        <p class="section-intro">La jerarquía replica el formato solicitado: Inicio → Unidades → Temas → Subtemas y meta del trabajo.</p>
+      </div>
+      <div class="tree" aria-label="Mapa de secciones">
+        <a href="#inicio"><strong>Inicio</strong><span>Portada, equipo y acceso a entregables</span></a>
+        <a href="#unidad-1"><strong>Unidad 1</strong><span>Conocimiento, innovación y modelos · Metas 1.1–1.2</span></a>
+        <a href="#unidad-2"><strong>Unidad 2</strong><span>Gestión del conocimiento e innovación · Metas 2.1–2.2</span></a>
+        <a href="#unidad-3"><strong>Unidad 3</strong><span>Herramientas tecnológicas · Metas 3.1–3.2</span></a>
+        <a href="#unidad-4"><strong>Unidad 4</strong><span>Estudio de casos · Metas 4.1–4.3</span></a>
+        <a href="#diagnostico"><strong>Diagnóstico</strong><span>Softtek · CONTPAQi · GitLab</span></a>
+        <a href="#matrices"><strong>Matrices analíticas</strong><span>Comparación de casos y modelos</span></a>
+        <a href="#propuesta"><strong>Propuesta y cierre</strong><span>Innovación, conclusiones y referencias</span></a>
+      </div>
+    </section>
+
+    <section id="unidades">
+      <div class="section-head">
+        <span class="section-kicker">02 / Contenido académico</span>
+        <h2>Unidades y metas</h2><div class="rule"></div>
+        <p class="section-intro">Cada meta incluye una síntesis breve y un acceso a los materiales compartidos. Los documentos individuales se encuentran en la carpeta enlazada.</p>
+      </div>
+
+      <details class="unit" id="unidad-1" open>
+        <summary><span><strong>Unidad 1:</strong> Conocimiento, innovación y modelos</span></summary>
+        <div class="unit-body">
+          <p>La unidad categoriza modelos de gestión e innovación en la industria de TI mediante una revisión histórica de la literatura y el análisis de casos, con el fin de relacionarlos con las necesidades de crecimiento organizacional. El trabajo se desarrolla con una actitud responsable, receptiva y organizada.</p>
+          <p>El recorrido sitúa la innovación en la evolución de las organizaciones y examina cómo los cambios industriales y tecnológicos modifican el trabajo, la calidad y la cultura organizacional.</p>
+          <div class="goal" id="meta-1-1">
+            <div class="goal-title"><strong>META 1.1</strong><h3>Revoluciones industriales y organizaciones modernas</h3></div>
+            <p>Examina las etapas de la Revolución Industrial y su influencia en la estructura de las organizaciones modernas y el sector de TI. El entregable incluye una línea del tiempo y un reporte de síntesis.</p>
+            <div class="goal-links"><a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer">Consultar Meta 1.1 en Drive ↗</a></div>
+          </div>
+          <div class="goal" id="meta-1-2">
+            <div class="goal-title"><strong>META 1.2</strong><h3>Evolución de la innovación y transformación organizacional</h3></div>
+            <p>Comprende la evolución de la innovación para la transformación de las organizaciones y argumenta su impacto en la calidad y la cultura organizacional.</p>
+            <div class="goal-links"><a href="https://view.genially.com/6ab0d3b3174cc995e9edf165" target="_blank" rel="noopener noreferrer">Abrir recurso interactivo Genially ↗</a><a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer">Consultar archivo de Meta 1.2 ↗</a></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="unit" id="unidad-2">
+        <summary><span><strong>Unidad 2:</strong> Herramientas tecnológicas, conocimiento e innovación</span></summary>
+        <div class="unit-body">
+          <p>La unidad analiza la pertinencia estratégica de la gestión del conocimiento y las trayectorias de innovación en la industria del software.</p>
+          <div class="goal" id="meta-2-1">
+            <div class="goal-title"><strong>META 2.1</strong><h3>Modelos de gestión del conocimiento</h3></div>
+            <p>Evalúa modelos de gestión del conocimiento y su pertinencia estratégica en el contexto de la industria global del software. La selección y denominación completa de los modelos debe conservarse conforme al cuadro original del equipo.</p>
+            <div class="goal-links"><a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer">Consultar cuadro de Meta 2.1 ↗</a></div>
+          </div>
+          <div class="goal" id="meta-2-2">
+            <div class="goal-title"><strong>META 2.2</strong><h3>Modelos de innovación y transformación digital</h3></div>
+            <p>Categoriza modelos de innovación y trayectorias de transformación digital presentes en la industria del software nacional e internacional. La evidencia de esta meta incorpora el análisis de Softtek como caso regional.</p>
+            <div class="goal-links"><a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer">Consultar análisis de Meta 2.2 ↗</a></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="unit" id="unidad-3">
+        <summary><span><strong>Unidad 3:</strong> Herramientas tecnológicas, conocimiento e innovación</span></summary>
+        <div class="unit-body">
+          <p>La unidad diferencia herramientas y recursos tecnológicos mediante el análisis de sus aplicaciones, necesidades técnicas y características de seguridad, para vincularlos con los procesos internos y las estrategias de incorporación de tecnología en las organizaciones. El trabajo se realiza con una actitud responsable, crítica y colaborativa.</p>
+          <div class="goal" id="meta-3-1">
+            <div class="goal-title"><strong>META 3.1</strong><h3>Herramientas emergentes en desarrollo de software</h3></div>
+            <p>Categoriza herramientas tecnológicas emergentes para las organizaciones del sector de desarrollo de software.</p>
+            <div class="goal-links"><a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer">Consultar reporte de Meta 3.1 ↗</a></div>
+          </div>
+          <div class="goal" id="meta-3-2">
+            <div class="goal-title"><strong>META 3.2</strong><h3>Solución digital para la gestión del conocimiento</h3></div>
+            <p>Construye una propuesta de solución digital integral mediante la convergencia de herramientas de colaboración, multimedia y plataformas interactivas. SonBXC se presenta como prototipo conceptual, no como software implementado. Su arquitectura propuesta contempla React/TypeScript, ASP.NET Core Web API con C#, MySQL y GitLab, con módulos relacionados con SECI y roles RBAC.</p>
+            <div class="goal-links"><a href="https://www.youtube.com/watch?v=z3A2E_JaaxQ" target="_blank" rel="noopener noreferrer">Abrir recurso audiovisual compartido ↗</a><a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer">Consultar producto digital de Meta 3.2 ↗</a></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="unit" id="unidad-4">
+        <summary><span><strong>Unidad 4:</strong> Estudio de casos en la innovación organizacional</span></summary>
+        <div class="unit-body">
+          <p>La unidad integra el aprendizaje organizacional y el juicio crítico de casos regionales, nacionales e internacionales para proponer soluciones de gestión del conocimiento.</p>
+          <div class="goal" id="meta-4-1">
+            <div class="goal-title"><strong>META 4.1</strong><h3>Aprendizaje organizacional y caso Softtek</h3></div>
+            <p>Formula estrategias de aprendizaje organizacional mediante el estudio de casos de la industria de TI para crear soluciones digitales de gestión del conocimiento. El diagnóstico de Softtek Ensenada corresponde al ejercicio académico del equipo y utiliza una entrevista simulada; no representa una auditoría corporativa independiente.</p>
+            <div class="goal-links"><a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer">Consultar entregable de Meta 4.1 ↗</a></div>
+          </div>
+          <div class="goal" id="meta-4-2">
+            <div class="goal-title"><strong>META 4.2</strong><h3>Gestión del conocimiento e innovación: CONTPAQi y GitLab</h3></div>
+            <p>Valora modelos de gestión del conocimiento y de innovación en la industria de TI mediante el juicio crítico de casos reales en ámbitos regional, nacional e internacional. La comparación enfatiza gestión del conocimiento, SECI, DevOps, innovación abierta, madurez organizacional y Manual de Oslo.</p>
+            <div class="goal-links"><a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer">Consultar reporte de Meta 4.2 ↗</a></div>
+          </div>
+          <div class="goal" id="meta-4-3">
+            <div class="goal-title"><strong>META 4.3</strong><h3>Contraste de casos y estándares de gestión</h3></div>
+            <p>Contrasta estándares de gestión del conocimiento y modelos de innovación en la industria de TI en niveles regional, nacional e internacional. La síntesis del equipo compara Softtek, CONTPAQi y GitLab; recomienda documentar decisiones, vincular la documentación con el control de versiones y adaptar las prácticas al contexto, sin asumir que una mayor cantidad de tecnología implica mejor gestión.</p>
+            <div class="goal-links"><a href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer">Consultar matriz y reporte de Meta 4.3 ↗</a></div>
+          </div>
+        </div>
+      </details>
+      <p class="fine-print">Los enlaces de cada meta abren la carpeta compartida, no un archivo individual. Para descarga directa, subir cada PDF a este repositorio o reemplazar el destino por su enlace de Drive con acceso público.</p>
+    </section>
+
+    <section id="marco-teorico">
+      <div class="section-head">
+        <span class="section-kicker">03 / Conceptos clave</span>
+        <h2>Marco teórico</h2><div class="rule"></div>
+        <p class="section-intro">Síntesis conceptual para orientar la lectura de los casos; la bibliografía final requiere cotejarse con las fuentes originales entregadas.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><span class="icon" aria-hidden="true">K</span><h3>Gestión del conocimiento</h3><p>Conjunto de prácticas organizacionales para crear, organizar, conservar, compartir y aplicar conocimiento. En empresas de software, su eficacia depende tanto de las herramientas como de la participación, los procesos y la posibilidad de recuperar el conocimiento cuando se necesita.</p></article>
+        <article class="card"><span class="icon" aria-hidden="true">S</span><h3>Modelo SECI</h3><p>Marco de conversión entre conocimiento tácito y explícito mediante socialización, exteriorización, combinación e interiorización. En el repositorio se utiliza como lente para relacionar aprendizaje entre personas, documentación y aplicación práctica.</p></article>
+        <article class="card"><span class="icon" aria-hidden="true">D</span><h3>DevOps</h3><p>Enfoque que promueve colaboración entre desarrollo y operaciones, automatización y ciclos de retroalimentación para entregar y mantener software. La propuesta lo considera de forma gradual y ajustada al contexto, no como una compra tecnológica aislada.</p></article>
+        <article class="card"><span class="icon" aria-hidden="true">O</span><h3>Innovación abierta</h3><p>Perspectiva que reconoce el intercambio de ideas y conocimiento entre la organización y actores externos. Su aplicación requiere definir qué conocimiento se comparte, cómo se protege y de qué manera contribuye a generar valor.</p></article>
+        <article class="card"><span class="icon" aria-hidden="true">M</span><h3>Madurez organizacional</h3><p>La madurez se entiende aquí como consistencia y capacidad de aprendizaje en procesos, responsabilidades, documentación y mejora. La comparación es analítica y cualitativa; no asigna niveles ni puntuaciones de madurez no documentados.</p></article>
+        <article class="card"><span class="icon" aria-hidden="true">OE</span><h3>Manual de Oslo</h3><p>Referencia metodológica de OECD y Eurostat para orientar la comprensión y medición de la innovación. El equipo lo considera como marco para interpretar cambios e innovación organizacional, sin atribuir al caso métricas no disponibles.</p></article>
+      </div>
+      <div class="callout yellow"><strong>Nota de alcance:</strong> las definiciones se presentan como síntesis introductoria. Completar las citas en el texto con las páginas y referencias efectivamente consultadas por el equipo; no se atribuyen aquí resultados ni citas textuales a una fuente no verificada.</div>
+    </section>
+
+    <section id="diagnostico">
+      <div class="section-head">
+        <span class="section-kicker">04 / Casos de estudio</span>
+        <h2>Diagnóstico organizacional</h2><div class="rule"></div>
+        <p class="section-intro">Tres escalas de análisis: regional, nacional e internacional. Las conclusiones son las del trabajo académico, no certificaciones sobre las organizaciones.</p>
+      </div>
+      <div class="timeline">
+        <article class="company"><div class="company-card"><span class="company-tag">Caso regional</span><h3>Softtek · Ensenada</h3><p>El equipo emplea a Softtek Ensenada como caso regional para examinar aprendizaje organizacional y gestión del conocimiento. El diagnóstico de Meta 4.1 parte de un ejercicio académico con entrevista simulada; por ello sus observaciones deben leerse como hallazgos del trabajo y no como verificación independiente de prácticas internas.</p><p><strong>Enfoque:</strong> identificar oportunidades para documentar, transferir y reutilizar conocimiento en los procesos de trabajo.</p></div></article>
+        <article class="company"><div class="company-card"><span class="company-tag">Caso nacional</span><h3>CONTPAQi · México</h3><p>El proyecto presenta a CONTPAQi como empresa mexicana fundada en 1984 en Guadalajara. La revisión académica analiza su gestión del conocimiento e innovación y considera el programa Reto Eureka como elemento del caso.</p><p><strong>Reto abordado:</strong> conectar aprendizaje, documentación y colaboración con la mejora de los procesos de desarrollo, según el análisis del equipo.</p></div></article>
+        <article class="company"><div class="company-card"><span class="company-tag">Caso internacional</span><h3>GitLab · Plataforma DevSecOps</h3><p>GitLab se estudia como plataforma de desarrollo colaborativo y DevSecOps, con énfasis en prácticas que hacen visible el trabajo y permiten colaborar mediante herramientas y flujos compartidos.</p><p><strong>Enfoque:</strong> identificar prácticas adaptables —no copiar sin contexto— para fortalecer trazabilidad, revisión y documentación en el caso nacional.</p></div></article>
+      </div>
+      <div class="callout pink"><strong>Brechas que orientan la propuesta:</strong> hacer explícitas las decisiones técnicas, mantener la documentación ligada al control de versiones y definir mecanismos de colaboración y retroalimentación. La matriz de Meta 4.3 debe consultarse para el detalle de sus diez dimensiones y evidencia por empresa.</div>
+    </section>
+
+    <section id="matrices">
+      <div class="section-head">
+        <span class="section-kicker">05 / Comparación</span>
+        <h2>Matrices analíticas</h2><div class="rule"></div>
+        <p class="section-intro">Selecciona una matriz. La tabla resume el material proporcionado y marca lo que requiere cotejo en los documentos originales.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Seleccionar matriz">
+        <button class="tab" id="tab-casos" type="button" role="tab" aria-selected="true" aria-controls="panel-casos">Casos organizacionales</button>
+        <button class="tab" id="tab-modelos" type="button" role="tab" aria-selected="false" aria-controls="panel-modelos" tabindex="-1">Modelos de conocimiento</button>
+      </div>
+      <div class="matrix-panel" id="panel-casos" role="tabpanel" aria-labelledby="tab-casos">
+        <div class="table-wrap">
+          <table>
+            <caption>Comparación sintética para el repositorio. Validar y ampliar con la matriz completa de Meta 4.3.</caption>
+            <thead><tr><th scope="col">Dimensión</th><th scope="col">Softtek · Regional</th><th scope="col">CONTPAQi · Nacional</th><th scope="col">GitLab · Internacional</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Alcance del caso</th><td>Diagnóstico académico de Softtek Ensenada; incluye entrevista simulada.</td><td>Empresa mexicana fundada en 1984 en Guadalajara, según el contexto del proyecto.</td><td>Plataforma DevSecOps de alcance internacional, según el contexto del proyecto.</td></tr>
+              <tr><th scope="row">Gestión del conocimiento</th><td>El trabajo plantea aprendizaje organizacional y oportunidades de transferencia; alcance sujeto al diagnóstico académico.</td><td>Analizada en Meta 4.2 y vinculada al programa Reto Eureka.</td><td>Se examina desde prácticas de colaboración, documentación y trabajo visible en plataforma.</td></tr>
+              <tr><th scope="row">Documentación y decisiones</th><td>Documentar decisiones aparece como oportunidad de mejora en las conclusiones de Meta 4.3.</td><td>La propuesta sugiere documentación versionada y registros de decisiones (ADR).</td><td>Las prácticas del caso inspiran documentación integrada al flujo colaborativo.</td></tr>
+              <tr><th scope="row">Colaboración y transferencia</th><td>El diagnóstico se usa para formular estrategias de aprendizaje; no equivale a auditoría independiente.</td><td>Se propone reforzar colaboración mediante issues y revisión de cambios.</td><td>La plataforma ofrece un referente de flujos compartidos; revisar el reporte del equipo para su evidencia específica.</td></tr>
+              <tr><th scope="row">Automatización</th><td><span class="pill">Por cotejar</span> El material resumido no aporta una práctica concreta verificable.</td><td>Se plantea CI/CD gradual como recomendación futura, no como capacidad medida.</td><td>El caso se analiza bajo DevOps/DevSecOps; evitar asignar niveles o métricas sin evidencia.</td></tr>
+              <tr><th scope="row">Innovación y adaptación</th><td>La comparación regional forma parte de Meta 4.3.</td><td>Reto Eureka se incluye en el análisis del caso.</td><td>Las prácticas se consideran referentes adaptables, no soluciones transferibles sin ajuste.</td></tr>
+              <tr><th scope="row">Madurez / resultados</th><td>No se asigna puntuación de madurez ni resultados operativos.</td><td>No se reportan métricas de implementación de la propuesta.</td><td>No se atribuyen resultados comparativos cuantificados.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="matrix-panel" id="panel-modelos" role="tabpanel" aria-labelledby="tab-modelos" hidden>
+        <div class="table-wrap">
+          <table>
+            <caption>Cuadro introductorio. La lista completa de modelos y su evaluación debe cotejarse con el cuadro comparativo original de Meta 2.1.</caption>
+            <thead><tr><th scope="col">Modelo / enfoque</th><th scope="col">Idea central</th><th scope="col">Pertinencia para software</th><th scope="col">Uso en este proyecto</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">SECI</th><td>Conversión entre conocimiento tácito y explícito mediante socialización, exteriorización, combinación e interiorización.</td><td>Ayuda a analizar cómo las experiencias del equipo pueden convertirse en conocimiento documentado y reutilizable.</td><td>Marco conceptual de Meta 3.2 (SonBXC) y del análisis de gestión del conocimiento.</td></tr>
+              <tr><th scope="row">Modelos incluidos en Meta 2.1</th><td>[Agregar aquí los nombres y componentes del cuadro original.]</td><td>[Completar con la pertinencia evaluada por el equipo para la industria global del software.]</td><td>La evidencia está en el cuadro compartido de Meta 2.1.</td></tr>
+              <tr><th scope="row">DevOps como enfoque de trabajo</th><td>Colaboración entre desarrollo y operaciones, automatización y retroalimentación continua.</td><td>Conecta conocimiento de desarrollo y operación a lo largo del ciclo de vida del software.</td><td>Se analiza en Meta 4.2; no se presenta como modelo de gestión del conocimiento equivalente a SECI.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine-print">No se añadieron nombres de modelos que no aparecen en el material resumido disponible. Sustituye el renglón pendiente por los modelos exactos de la entrega antes de publicar.</p>
+      </div>
+    </section>
+
+    <section id="propuesta">
+      <div class="section-head">
+        <span class="section-kicker">06 / Aplicación</span>
+        <h2>Propuesta de innovación en software</h2><div class="rule"></div>
+        <p class="section-intro">Adaptación de prácticas observadas en GitLab al contexto analizado de CONTPAQi, formulada como piloto sugerido.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Resumen de la propuesta académica de Meta 4.2. Las acciones e indicadores son futuros y no resultados observados.</caption>
+          <thead><tr><th scope="col">Brecha atendida</th><th scope="col">Acción propuesta</th><th scope="col">Herramienta / tecnología</th><th scope="col">Beneficio esperado</th></tr></thead>
+          <tbody>
+            <tr><td>Decisiones técnicas difíciles de recuperar.</td><td>Registrar decisiones de arquitectura y mantenerlas junto al código y su historial.</td><td>ADR y repositorio Git.</td><td>Mayor trazabilidad y recuperación del razonamiento técnico.</td></tr>
+            <tr><td>Conocimiento distribuido en conversaciones o personas.</td><td>Versionar documentación y asociar cambios con issues y solicitudes de revisión.</td><td>GitLab Issues, merge requests y documentación versionada.</td><td>Facilitar transferencia, colaboración y reutilización del conocimiento.</td></tr>
+            <tr><td>Validación manual repetitiva o tardía.</td><td>Introducir integración y entrega continuas por etapas, empezando con verificaciones acordadas.</td><td>CI/CD, pruebas automatizadas y pipelines.</td><td>Retroalimentación más temprana y flujo de cambios más consistente.</td></tr>
+            <tr><td>Dificultad para saber si el piloto genera valor.</td><td>Definir indicadores, línea base, responsables y revisión periódica antes del piloto.</td><td>Panel de seguimiento y métricas acordadas por el equipo responsable.</td><td>Evaluar la propuesta con evidencia, sin asumir mejoras antes de medirlas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout yellow"><strong>Horizonte sugerido en Meta 4.2:</strong> piloto de ocho semanas. La duración es una propuesta académica; la adopción requeriría validación con las áreas responsables, definición de alcance, línea base y criterios de seguridad. Las metas numéricas de indicadores no se reproducen porque no están disponibles en el resumen de evidencia.</div>
+    </section>
+
+    <section id="conclusiones">
+      <div class="section-head">
+        <span class="section-kicker">07 / Síntesis</span>
+        <h2>Conclusiones</h2><div class="rule"></div>
+        <p class="section-intro">Abre cada apartado para consultar los hallazgos centrales del trabajo.</p>
+      </div>
+      <details class="unit" open>
+        <summary><span><strong>Hallazgo 1:</strong> el conocimiento necesita procesos, no solo plataformas</span></summary>
+        <div class="unit-body"><p>Las herramientas pueden apoyar la colaboración y la conservación de información, pero su valor depende de prácticas que permitan documentar, compartir y reutilizar el conocimiento en el trabajo cotidiano.</p></div>
+      </details>
+      <details class="unit">
+        <summary><span><strong>Hallazgo 2:</strong> adaptar antes que copiar</span></summary>
+        <div class="unit-body"><p>La comparación entre Softtek, CONTPAQi y GitLab brinda perspectivas distintas por escala y contexto. Las prácticas de un referente internacional deben evaluarse y adaptarse a las necesidades, capacidades y procesos de la organización receptora.</p></div>
+      </details>
+      <details class="unit">
+        <summary><span><strong>Hallazgo 3:</strong> documentación conectada al flujo de desarrollo</span></summary>
+        <div class="unit-body"><p>Documentar decisiones y mantener la documentación vinculada al control de versiones puede facilitar la trazabilidad y la transferencia del conocimiento. La propuesta plantea probar estas prácticas de manera gradual y evaluar su utilidad con indicadores definidos previamente.</p></div>
+      </details>
+      <div class="callout pink"><strong>Valor de la propuesta:</strong> organiza acciones técnicas concretas —ADR, documentación versionada, revisión colaborativa e integración continua gradual— alrededor de una brecha de conocimiento. Su impacto deberá medirse durante una implementación real; este repositorio no presenta resultados de piloto.</div>
+    </section>
+
+    <section id="referencias">
+      <div class="section-head">
+        <span class="section-kicker">08 / Fuentes</span>
+        <h2>Referencias</h2><div class="rule"></div>
+        <p class="section-intro">Referencias con datos incompletos marcados para cotejo. Completar los campos entre corchetes a partir de las fuentes originales antes de entregar.</p>
+      </div>
+      <ol class="references">
+        <li>Campos, [iniciales por verificar], &amp; Fuentes Vasconcelos, [iniciales por verificar]. (2021). <em>[Título de la obra consultada por completar]</em>. [Editorial, revista o institución; volumen, número, páginas y DOI/URL por verificar].</li>
+        <li>Cantner, [iniciales por verificar], Joel, [iniciales por verificar], &amp; Schmidt, [iniciales por verificar]. (2009). <em>[Título de la obra consultada por completar]</em>. [Datos de publicación y DOI/URL por verificar].</li>
+        <li>OECD/Eurostat. (2018). <em>Oslo Manual 2018: Guidelines for Collecting, Reporting and Using Data on Innovation</em> (4th ed.). OECD Publishing. <a href="https://doi.org/10.1787/9789264304604-en" target="_blank" rel="noopener noreferrer">https://doi.org/10.1787/9789264304604-en</a>.</li>
+        <li>Equipo de trabajo. ([año por completar]). <em>Metas 1.1–4.3 de la asignatura Gestión de la Innovación</em>. Universidad Autónoma de Baja California. [Completar datos editoriales o URL de acceso según el formato solicitado por la docente].</li>
+      </ol>
+      <div class="callout yellow"><strong>Antes de publicar:</strong> completar autores, títulos y datos bibliográficos faltantes directamente desde las referencias de los reportes. No conservar los corchetes en la versión final.</div>
+    </section>
+
+    <section id="descargas">
+      <div class="section-head">
+        <span class="section-kicker">Material del equipo</span>
+        <h2>Consultar y descargar</h2><div class="rule"></div>
+      </div>
+      <div class="card full">
+        <h3>Reportes, matrices y producto digital</h3>
+        <p>Los PDF mencionados en el trabajo están reunidos en la carpeta compartida. Desde Drive se pueden abrir en el navegador o descargar si la cuenta y los permisos lo permiten.</p>
+        <div class="actions">
+          <a class="button" href="https://drive.google.com/drive/folders/1ps6wjOjZPg__QwXpw3gJSsChM_BjNsyT?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir carpeta de entregables ↗</a>
+          <a class="button secondary" href="https://view.genially.com/6ab0d3b3174cc995e9edf165" target="_blank" rel="noopener noreferrer">Meta 1.2 · Genially ↗</a>
+          <a class="button secondary" href="https://www.youtube.com/watch?v=z3A2E_JaaxQ" target="_blank" rel="noopener noreferrer">Recurso audiovisual ↗</a>
+        </div>
+        <p class="fine-print">Para mostrar botones de descarga directa en GitHub Pages, añade los PDF al repositorio (por ejemplo, en <code>archivos/</code>) y enlaza cada botón a su ruta relativa.</p>
+      </div>
+    </section>
+
+    <section id="publicacion">
+      <div class="section-head">
+        <span class="section-kicker">Publicación</span>
+        <h2>Lista de verificación y GitHub Pages</h2><div class="rule"></div>
+        <p class="section-intro">El repositorio está preparado como sitio estático: no necesita instalar dependencias ni compilarse.</p>
+      </div>
+      <h3>Antes de publicar</h3>
+      <ul class="checklist">
+        <li>Completar periodo, fecha y datos bibliográficos marcados entre corchetes.</li>
+        <li>Cotejar la matriz de casos y la lista de modelos con las entregas originales.</li>
+        <li>Confirmar que la carpeta de Drive permite acceso público o acceso a la docente.</li>
+        <li>Subir los PDF al repositorio si se requieren descargas directas.</li>
+        <li>Probar navegación, tablas en móvil, enlaces externos y ortografía.</li>
+        <li>Verificar nombre, orden y permisos de los recursos antes de compartir.</li>
+      </ul>
+      <h3 style="margin-top:1.6rem">Pasos para publicar</h3>
+      <div class="steps">
+        <article class="step"><h3>Subir archivos</h3><p>Guarda <code>index.html</code> en la raíz del repositorio <code>gestion-de-la-innovacion</code> y confirma los cambios en GitHub.</p></article>
+        <article class="step"><h3>Activar Pages</h3><p>En GitHub abre <strong>Settings → Pages</strong>. En Build and deployment selecciona <strong>Deploy from a branch</strong>, la rama principal y la carpeta <code>/(root)</code>; guarda.</p></article>
+        <article class="step"><h3>Esperar el despliegue</h3><p>Revisa la sección Pages y el estado de Actions. GitHub mostrará la URL cuando el primer despliegue termine.</p></article>
+        <article class="step"><h3>Probar y compartir</h3><p>Abre <a href="https://marquezgibran-debug.github.io/gestion-de-la-innovacion/" target="_blank" rel="noopener noreferrer">la URL pública indicada</a> en una ventana privada y prueba contenido, recursos y vista móvil.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p><strong>Gestión de la Innovación · UABC</strong></p>
+    <p>Repositorio académico del equipo · [Periodo y fecha por completar]</p>
+    <a class="back-top" href="#inicio">Volver al inicio ↑</a>
+  </footer>
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      function activateTab(tab, moveFocus) {
+        tabs.forEach(function (item) {
+          var selected = item === tab;
+          item.setAttribute('aria-selected', String(selected));
+          item.tabIndex = selected ? 0 : -1;
+          document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+        });
+        if (moveFocus) tab.focus();
+      }
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () { activateTab(tab, false); });
+        tab.addEventListener('keydown', function (event) {
+          var next = index;
+          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          else return;
+          event.preventDefault();
+          activateTab(tabs[next], true);
+        });
+      });
+    }());
+  </script>
 </body>
 </html>
